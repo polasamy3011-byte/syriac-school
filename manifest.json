@@ -1,0 +1,28 @@
+{
+  "id": "/syriac-school/",
+  "name": "مدرسة السرياني الصغيرة",
+  "short_name": "السرياني الصغيرة",
+  "description": "تعلم اللغة السريانية للأطفال باللعب والرسم والألحان",
+  "start_url": "/syriac-school/index.html",
+  "scope": "/syriac-school/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#1E3A8A",
+  "background_color": "#FEF9E7",
+  "icons": [
+    {
+      "src": "https://polasamy3011-byte.github.io/syriac-school/syriac_school_icon_512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://polasamy3011-byte.github.io/syriac-school/syriac_school_icon_512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
