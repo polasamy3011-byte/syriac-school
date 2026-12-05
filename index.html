@@ -1593,39 +1593,20 @@
         </div>
     </div>
 
-    <!-- نافذة قفل لوحة المشرفين (المشرف الرئيسي + المشرف المساعد) -->
+    <!-- نافذة قفل لوحة المشرفين (الدخول بحساب Google فقط للمشرفين والمشرفين المساعدين) -->
     <div id="adminLoginModal" class="fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="manuscript-card rounded-3xl max-h-[92vh] overflow-y-auto max-w-sm w-full p-6 space-y-3.5 shadow-2xl text-center relative">
+        <div class="manuscript-card rounded-3xl max-h-[92vh] overflow-y-auto max-w-sm w-full p-6 space-y-4 shadow-2xl text-center relative">
             <button id="closeAdminLoginBtn" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-500 hover:text-white font-black text-slate-700 flex items-center justify-center">✕</button>
             <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-950 text-amber-300 border-2 border-amber-400 flex items-center justify-center text-3xl">🔐</div>
             <h3 id="adminGateTitle" class="text-lg sm:text-xl font-black text-indigo-950">دخول لوحة المشرفين</h3>
-            <p id="adminGateHint" class="text-xs font-bold text-slate-600">اختر رتبتك وأدخل كلمة المرور للدخول الآمن.</p>
+            <p id="adminGateHint" class="text-xs font-bold text-slate-600 leading-relaxed">
+                دخول المشرفين والمشرفين المساعدين يتم حصرياً عبر حساب Google (Gmail) المصرح له.
+            </p>
 
-            <button type="button" id="adminGoogleSignInBtn" class="kid-btn w-full bg-white hover:bg-slate-50 text-slate-800 border-2 border-indigo-900 rounded-2xl py-2.5 px-4 font-black text-xs sm:text-sm shadow flex items-center justify-center gap-2">
+            <button type="button" id="adminGoogleSignInBtn" class="kid-btn w-full bg-white hover:bg-slate-50 text-slate-800 border-2 border-indigo-900 rounded-2xl py-3 px-4 font-black text-xs sm:text-sm shadow flex items-center justify-center gap-2.5">
                 <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
-                <span>دخول المشرفين بحساب Gmail</span>
+                <span>دخول المشرفين بحساب Google</span>
             </button>
-
-            <div class="flex items-center gap-2 text-[11px] font-extrabold text-slate-400">
-                <span class="h-px bg-amber-200 flex-1"></span>
-                <span>أو بالطرق الاحتياطية (تعمل أوفلاين وأونلاين)</span>
-                <span class="h-px bg-amber-200 flex-1"></span>
-            </div>
-
-            <div id="adminRoleSwitchBox" class="grid grid-cols-2 gap-2 bg-amber-50 p-1.5 rounded-2xl border border-amber-300">
-                <button type="button" id="roleSelectSuperBtn" class="bg-indigo-900 text-amber-300 rounded-xl py-1.5 text-xs font-black transition-all">👑 المشرف الرئيسي</button>
-                <button type="button" id="roleSelectSubBtn" class="text-indigo-950 hover:bg-amber-100 rounded-xl py-1.5 text-xs font-extrabold transition-all">🛡️ مشرف مساعد</button>
-            </div>
-
-            <input type="text" id="adminSubUsernameInput" maxlength="60" autocomplete="username" placeholder="رقم الموبايل الاحتياطي أو البريد (اختياري)"
-                class="w-full bg-white border-2 border-indigo-200 focus:border-indigo-900 focus:outline-none rounded-2xl py-2.5 px-4 text-center text-xs sm:text-sm font-black text-indigo-950" />
-
-            <div class="relative">
-                <input type="password" id="adminPinInput" placeholder="كلمة المرور أو الرمز السري" class="w-full bg-white border-2 border-amber-400 focus:border-indigo-900 focus:outline-none rounded-2xl py-3 px-10 text-center text-lg font-black tracking-widest text-indigo-950" />
-                <button type="button" id="toggleAdminPinVisBtn" class="absolute left-3 top-3 text-slate-500 hover:text-indigo-950 text-sm font-black">👁️</button>
-            </div>
-            <input type="password" id="adminPinConfirmInput" placeholder="أعد كتابة الرمز للتأكيد" class="hidden w-full bg-white border-2 border-amber-400 focus:border-indigo-900 focus:outline-none rounded-2xl py-3 px-4 text-center text-lg font-black tracking-widest text-indigo-950" />
-            <button id="verifyAdminPinBtn" class="kid-btn w-full bg-indigo-900 hover:bg-indigo-800 text-amber-300 border-2 border-amber-400 rounded-2xl py-3 font-black text-sm">🔓 دخول آمن</button>
         </div>
     </div>
 
@@ -1721,6 +1702,54 @@
                             </div>
                         </div>
                         <button id="saveAdminSettingsBtn" class="kid-btn bg-indigo-900 hover:bg-indigo-800 text-amber-300 border-2 border-amber-400 rounded-2xl py-2.5 px-6 text-xs sm:text-sm font-black">💾 حفظ الإعدادات</button>
+                    </div>
+
+                    <!-- النظام الهرمي: إدارة المشرفين المساعدين (بالجيميل فقط) -->
+                    <div class="bg-indigo-50/70 border-2 border-indigo-300 rounded-3xl p-4 space-y-3">
+                        <div>
+                            <h4 class="text-sm sm:text-base font-black text-indigo-950 flex items-center gap-1.5">
+                                <span>🏛️</span>
+                                <span>إدارة المشرفين المساعدين (الدخول بحساب Google فقط)</span>
+                            </h4>
+                            <p class="text-xs font-bold text-slate-600 mt-0.5">
+                                أضف بريد Gmail الخاص بكل مشرف مساعد وحدد صلاحياته، ولن يتمكن من الدخول إلا بحساب Google الخاص به.
+                            </p>
+                        </div>
+
+                        <div class="bg-white border border-indigo-200 rounded-2xl p-3.5 space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="text-xs font-extrabold text-slate-700 block mb-1">اسم المشرف المساعد:</label>
+                                    <input type="text" id="subAdminNameInput" maxlength="32" placeholder="مثال: خادم مينا" class="w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
+                                </div>
+                                <div>
+                                    <label class="text-xs font-extrabold text-slate-700 block mb-1">بريد Google (Gmail) المصرح له:</label>
+                                    <input type="email" id="subAdminEmailInput" dir="ltr" placeholder="servant@gmail.com" class="w-full bg-amber-50/40 border-2 border-indigo-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <span class="text-xs font-black text-indigo-950">الصلاحيات الممنوحة:</span>
+                                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 cursor-pointer">
+                                    <input type="checkbox" id="subPermQuestions" checked />
+                                    <span>📝 إضافة وإدارة الأسئلة</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 cursor-pointer">
+                                    <input type="checkbox" id="subPermScoring" />
+                                    <span>👥 تعديل سكور الطلاب</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 cursor-pointer">
+                                    <input type="checkbox" id="subPermStudio" />
+                                    <span>🎙️ استوديو الصوت</span>
+                                </label>
+                            </div>
+
+                            <button type="button" id="addSubAdminBtn" class="kid-btn bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-800 rounded-xl px-4 py-2 text-xs sm:text-sm font-black">
+                                ➕ إضافة مشرف مساعد
+                            </button>
+                        </div>
+
+                        <div id="subAdminsListContainer" class="space-y-2"></div>
                     </div>
                 </div>
             </div>
@@ -1840,6 +1869,7 @@
                         if (s.drawPoints) scoringRules.drawPoints = Number(s.drawPoints);
                         if (s.gamePoints) scoringRules.gamePoints = Number(s.gamePoints);
                         if (s.grammarPoints) scoringRules.grammarPoints = Number(s.grammarPoints);
+                        if (Array.isArray(s.subAdmins)) { subAdminsList = s.subAdmins; try { localStorage.setItem(SUBADMINS_STORAGE_KEY, JSON.stringify(subAdminsList)); } catch (e) {} if (isAdminAuthenticated && adminRole === 'super') renderSubAdminsList(); }
                     }
                 }, () => {});
             } catch (e) {
@@ -2058,6 +2088,10 @@
         let currentStudentName = '';
         let isAdminAuthenticated = false;
         let adminPinHash = null;
+        let adminRole = null;
+        let currentAdminProfile = null;
+        let subAdminsList = [];
+        const SUBADMINS_STORAGE_KEY = 'syriac_school_subadmins_v1';
 
         const scoringRules = { drawPoints: 2, gamePoints: 1, grammarPoints: 1 };
         const playersDirectory = new Map();
@@ -4227,6 +4261,7 @@
             if (gTxt) gTxt.textContent = dailyHubState.giftClaimed ? 'صندوقك ✓' : 'افتح صندوق الحظ!';
         }
         function renderDailyGiftModal() {
+            loadSubAdminsLocal();
             loadDailyHubState();
             const grid = document.getElementById('luckyChestsGrid');
             const banner = document.getElementById('luckyChestResultBanner');
@@ -4452,39 +4487,42 @@
             playChime('win'); closeAccountModal();
         });
 
-        let adminLoginRoleChoice = 'super';
-        document.getElementById('roleSelectSuperBtn')?.addEventListener('click', () => {
-            adminLoginRoleChoice = 'super';
-            document.getElementById('roleSelectSuperBtn').className = 'bg-indigo-900 text-amber-300 rounded-xl py-1.5 text-xs font-black transition-all';
-            document.getElementById('roleSelectSubBtn').className = 'text-indigo-950 hover:bg-amber-100 rounded-xl py-1.5 text-xs font-extrabold transition-all';
-            document.getElementById('adminSubUsernameInput').placeholder = 'رقم الموبايل الاحتياطي أو البريد (اختياري)';
-            playChime('tap');
-        });
-        document.getElementById('roleSelectSubBtn')?.addEventListener('click', () => {
-            adminLoginRoleChoice = 'sub';
-            document.getElementById('roleSelectSubBtn').className = 'bg-indigo-900 text-amber-300 rounded-xl py-1.5 text-xs font-black transition-all';
-            document.getElementById('roleSelectSuperBtn').className = 'text-indigo-950 hover:bg-amber-100 rounded-xl py-1.5 text-xs font-extrabold transition-all';
-            document.getElementById('adminSubUsernameInput').placeholder = 'اسم المشرف المساعد أو بريده أو موبايله';
-            playChime('tap');
-        });
+        function loadSubAdminsLocal() {
+            try {
+                const raw = localStorage.getItem(SUBADMINS_STORAGE_KEY);
+                if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) subAdminsList = arr; }
+            } catch (e) {}
+        }
+        function saveSubAdminsLocal() {
+            try { localStorage.setItem(SUBADMINS_STORAGE_KEY, JSON.stringify(subAdminsList)); } catch (e) {}
+        }
+        async function pushSubAdminsCloud() {
+            if (fbReady && fbDb && fbMods) {
+                try {
+                    await fbMods.setDoc(fbMods.doc(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_settings', 'global'), { subAdmins: subAdminsList }, { merge: true });
+                } catch (e) {}
+            }
+        }
+        function hasAdminPermission(perm) {
+            if (!isAdminAuthenticated) return false;
+            if (adminRole === 'super') return true;
+            return Boolean(currentAdminProfile && currentAdminProfile.perms && currentAdminProfile.perms[perm]);
+        }
 
-        // لوحة المشرف
+        // لوحة المشرف (الدخول بحساب Google فقط)
         document.getElementById('adminPanelBtn').addEventListener('click', () => {
             playChime('tap');
             if (isAdminAuthenticated) { openAdminDashboard(); return; }
-            const needSetup = !adminPinHash;
-            document.getElementById('adminGateTitle').textContent = needSetup ? 'إنشاء كلمة مرور المشرف' : 'دخول لوحة المشرف';
-            document.getElementById('adminPinConfirmInput').classList.toggle('hidden', !needSetup);
             document.getElementById('adminLoginModal').classList.remove('hidden');
             document.getElementById('adminLoginModal').classList.add('flex');
         });
         document.getElementById('closeAdminLoginBtn').addEventListener('click', () => { document.getElementById('adminLoginModal').classList.add('hidden'); });
-        document.getElementById('toggleAdminPinVisBtn').addEventListener('click', () => { const i = document.getElementById('adminPinInput'); i.type = i.type === 'password' ? 'text' : 'password'; });
+
         document.getElementById('adminGoogleSignInBtn')?.addEventListener('click', async () => {
             playChime('tap');
             if (!(await initCloudSync()) || !fbAuth || !fbMods) {
                 playChime('error');
-                showToast('⚠️', 'تعذر الاتصال بخدمة Google، استخدم كلمة المرور الاحتياطية بالأسفل');
+                showToast('⚠️', 'تعذر الاتصال بخدمة Google، تأكد من الاتصال بالإنترنت');
                 return;
             }
             try {
@@ -4494,40 +4532,121 @@
                 const email = (res?.user?.email || '').trim().toLowerCase();
                 if (email === OWNER_SUPER_ADMIN_EMAIL) {
                     isAdminAuthenticated = true;
+                    adminRole = 'super';
+                    currentAdminProfile = { name: res.user.displayName || 'المشرف الرئيسي', email };
                     document.getElementById('adminLoginModal').classList.add('hidden');
                     playChime('win');
                     showToast('👑', `أهلاً بك يا مشرفنا الرئيسي (${email})`);
                     openAdminDashboard();
-                } else {
-                    playChime('error');
-                    showToast('⛔', `البريد (${email || 'غير معروف'}) غير مصرح له بدخول لوحة المشرفين!`);
+                    return;
                 }
+                const matchedSub = subAdminsList.find(sa => sa.active !== false && sa.email && sa.email.trim().toLowerCase() === email);
+                if (matchedSub) {
+                    isAdminAuthenticated = true;
+                    adminRole = 'sub';
+                    currentAdminProfile = matchedSub;
+                    document.getElementById('adminLoginModal').classList.add('hidden');
+                    playChime('win');
+                    showToast('🛡️', `أهلاً بك يا ${matchedSub.name} (مشرف مساعد)`);
+                    openAdminDashboard();
+                    return;
+                }
+                playChime('error');
+                showToast('⛔', `البريد (${email || 'غير معروف'}) غير مصرح له بدخول لوحة المشرفين!`);
             } catch (err) {
                 playChime('error');
                 if (err && err.code !== 'auth/popup-closed-by-user') {
-                    showToast('⚠️', 'تأكد من إضافة الدومين في Firebase Authorized domains أو استخدم كلمة المرور');
+                    showToast('⚠️', 'تأكد من إضافة الدومين في Firebase Authorized domains');
                 }
             }
         });
 
-        document.getElementById('verifyAdminPinBtn').addEventListener('click', async () => {
-            const p = document.getElementById('adminPinInput').value.trim();
-            if (!adminPinHash) {
-                if (p.length < 6) { playChime('error'); showToast('⚠️', 'كلمة المرور لازم ٦ خانات على الأقل'); return; }
-                if (p !== document.getElementById('adminPinConfirmInput').value.trim()) { playChime('error'); showToast('❌', 'كلمتا المرور غير متطابقتين'); return; }
-                adminPinHash = await hashSecret(p, 'admin');
-                persistLocalState();
-            } else {
-                const h = await hashSecret(p, 'admin');
-                if (h !== adminPinHash) { playChime('error'); showToast('❌', 'كلمة المرور غير صحيحة'); return; }
+        function renderSubAdminsList() {
+            const box = document.getElementById('subAdminsListContainer');
+            if (!box) return;
+            if (subAdminsList.length === 0) {
+                box.innerHTML = '<p class="text-xs font-bold text-slate-500 text-center py-2">لا يوجد مشرفون مساعدون مضافون بعد.</p>';
+                return;
             }
-            isAdminAuthenticated = true;
-            document.getElementById('adminLoginModal').classList.add('hidden');
-            openAdminDashboard();
+            box.innerHTML = '';
+            subAdminsList.forEach(sa => {
+                const permsText = [sa.perms?.questions ? '📝 الأسئلة' : '', sa.perms?.scoring ? '👥 السكور' : '', sa.perms?.studio ? '🎙️ الصوت' : ''].filter(Boolean).join(' • ') || 'بدون صلاحيات';
+                const row = document.createElement('div');
+                row.className = `bg-white border-2 ${sa.active !== false ? 'border-indigo-200' : 'border-slate-200 opacity-70'} rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2`;
+                row.innerHTML = `
+                    <div>
+                        <span class="text-xs sm:text-sm font-black text-indigo-950">${escapeHtml(sa.name)} <span class="text-blue-700 font-bold" dir="ltr">(${escapeHtml(sa.email)})</span></span>
+                        <span class="text-[11px] font-bold text-slate-500 block">${permsText}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" class="toggle-sub-btn kid-btn ${sa.active !== false ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'} px-2.5 py-1 rounded-lg text-xs font-black">${sa.active !== false ? '⏸️ تعطيل' : '▶️ تفعيل'}</button>
+                        <button type="button" class="del-sub-btn kid-btn bg-rose-100 text-rose-800 px-2.5 py-1 rounded-lg text-xs font-black">🗑️ حذف</button>
+                    </div>`;
+                row.querySelector('.toggle-sub-btn').addEventListener('click', async () => {
+                    if (adminRole !== 'super') return;
+                    sa.active = sa.active === false ? true : false;
+                    saveSubAdminsLocal(); renderSubAdminsList(); await pushSubAdminsCloud(); playChime('tap');
+                });
+                row.querySelector('.del-sub-btn').addEventListener('click', async () => {
+                    if (adminRole !== 'super') return;
+                    subAdminsList = subAdminsList.filter(x => x.id !== sa.id);
+                    saveSubAdminsLocal(); renderSubAdminsList(); await pushSubAdminsCloud(); playChime('tap');
+                    showToast('🗑️', `تم حذف المشرف المساعد «${sa.name}»`);
+                });
+                box.appendChild(row);
+            });
+        }
+
+        document.getElementById('addSubAdminBtn')?.addEventListener('click', async () => {
+            if (adminRole !== 'super') return;
+            const name = (document.getElementById('subAdminNameInput')?.value || '').trim();
+            const email = (document.getElementById('subAdminEmailInput')?.value || '').trim().toLowerCase();
+            if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                playChime('error');
+                showToast('⚠️', 'اكتب اسم المشرف المساعد وبريد Gmail صحيح');
+                return;
+            }
+            if (subAdminsList.some(sa => sa.email === email)) {
+                playChime('error');
+                showToast('⚠️', 'هذا البريد مضاف بالفعل');
+                return;
+            }
+            subAdminsList.push({
+                id: 'sa_' + Date.now(),
+                name,
+                email,
+                active: true,
+                perms: {
+                    questions: Boolean(document.getElementById('subPermQuestions')?.checked),
+                    scoring: Boolean(document.getElementById('subPermScoring')?.checked),
+                    studio: Boolean(document.getElementById('subPermStudio')?.checked)
+                }
+            });
+            document.getElementById('subAdminNameInput').value = '';
+            document.getElementById('subAdminEmailInput').value = '';
+            saveSubAdminsLocal(); renderSubAdminsList(); await pushSubAdminsCloud();
+            playChime('win');
+            showToast('🛡️', `تم إضافة المشرف المساعد «${name}» بنجاح!`);
         });
 
+        function applyAdminRolePermissionsUI() {
+            const tabMap = {
+                weekly: hasAdminPermission('questions'),
+                scoring: hasAdminPermission('scoring'),
+                studio: hasAdminPermission('studio'),
+                settings: adminRole === 'super'
+            };
+            let firstAllowed = null;
+            document.querySelectorAll('.admin-main-tab-btn').forEach(btn => {
+                const allowed = Boolean(tabMap[btn.dataset.adminTab]);
+                btn.classList.toggle('hidden', !allowed);
+                if (allowed && !firstAllowed) firstAllowed = btn;
+            });
+            if (firstAllowed) firstAllowed.click();
+        }
+
         function openAdminDashboard() {
-            renderAdminQuestionsList(); renderAdminPlayersList(); renderStudioList(currentStudioTab);
+            renderAdminQuestionsList(); renderAdminPlayersList(); renderStudioList(currentStudioTab); renderSubAdminsList(); applyAdminRolePermissionsUI();
             document.getElementById('ruleDrawPoints').value = scoringRules.drawPoints;
             document.getElementById('ruleGamePoints').value = scoringRules.gamePoints;
             document.getElementById('ruleGrammarPoints').value = scoringRules.grammarPoints;
