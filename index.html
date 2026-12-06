@@ -1434,7 +1434,7 @@
                     </div>
                     <div class="flex-1 text-center sm:text-right space-y-2.5">
                         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                            <span class="inline-block bg-indigo-900 text-amber-300 text-xs font-black px-3.5 py-1 rounded-full">
+                            <span id="aboutDevBadge" class="inline-block bg-indigo-900 text-amber-300 text-xs font-black px-3.5 py-1 rounded-full">
                                 <span class="syriac-font">ܦܘܠܘܣ</span> • مصمم ومطور الموقع
                             </span>
                             <span id="aboutDevRole" class="inline-block bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-black px-3 py-1 rounded-full">
@@ -1456,6 +1456,19 @@
                 <div id="thanksCardsGrid"></div>
             </div>
         </section>
+
+        <div id="apkAnnouncementBanner" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
+            <div class="bg-gradient-to-l from-emerald-700 to-indigo-900 border-2 border-amber-400 rounded-2xl p-3 sm:p-4 text-white shadow-lg flex flex-wrap items-center justify-between gap-3">
+                <div class="flex-1 min-w-0">
+                    <p id="apkBannerTitle" class="font-black text-sm sm:text-base text-amber-300"></p>
+                    <p id="apkBannerSubtitle" class="text-xs sm:text-sm font-bold text-white/90 mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a id="apkDownloadLink" href="#" target="_blank" rel="noopener noreferrer" class="kid-btn bg-amber-400 hover:bg-amber-300 text-indigo-950 border-2 border-white rounded-xl px-4 py-2 text-xs sm:text-sm font-black">⬇️ رابط التطبيق</a>
+                    <button type="button" id="closeApkBannerBtn" aria-label="إغلاق الإعلان" class="w-8 h-8 rounded-full bg-white/15 hover:bg-rose-500 text-white font-black">✕</button>
+                </div>
+            </div>
+        </div>
 
     </main>
 
@@ -1667,11 +1680,12 @@
                 </div>
             </div>
 
-            <div class="bg-indigo-900 px-3 py-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2 border-b-2 border-amber-400 shrink-0">
+            <div class="bg-indigo-900 px-3 py-2.5 grid grid-cols-2 sm:grid-cols-5 gap-2 border-b-2 border-amber-400 shrink-0">
                 <button data-admin-tab="weekly" class="admin-main-tab-btn bg-amber-400 text-indigo-950 border-2 border-white rounded-xl py-2 px-2 text-xs sm:text-sm font-black flex items-center justify-center gap-1"><span>📝</span><span>إدارة الأسئلة</span></button>
                 <button data-admin-tab="scoring" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>👥</span><span>الحسابات والسكور</span></button>
                 <button data-admin-tab="studio" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>🎙️</span><span>استوديو الصوت (<span id="recordedCountBadge">0</span>)</span></button>
                 <button data-admin-tab="settings" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>⚙️</span><span>قواعد النقاط</span></button>
+                <button data-admin-tab="customization" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>🎨</span><span>تخصيص الموقع</span></button>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-5 bg-[#FFFDF7]">
@@ -1828,6 +1842,26 @@
                         <div id="subAdminsListContainer" class="space-y-2"></div>
                     </div>
                 </div>
+
+                <div id="admin-tab-customization" class="admin-tab-content hidden space-y-4">
+                    <div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-3">
+                        <h4 class="text-sm sm:text-base font-black text-indigo-950">👑 بيانات المطور وهوية الموقع</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="text-xs font-extrabold text-slate-700">اسم المطور<input id="syriacDevNameInput" maxlength="50" class="mt-1 w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" /></label>
+                            <label class="text-xs font-extrabold text-slate-700">المسمى أو الخدمة<input id="syriacDevRoleInput" maxlength="80" class="mt-1 w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" /></label>
+                            <label class="sm:col-span-2 text-xs font-extrabold text-slate-700">النبذة التعريفية<textarea id="syriacDevBioInput" rows="3" maxlength="700" class="mt-1 w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl p-3 text-sm font-bold text-indigo-950"></textarea></label>
+                            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-amber-50/60 border border-amber-200 rounded-2xl p-3"><img id="syriacDevPhotoPreview" alt="معاينة صورة المطور" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-indigo-950" /><label class="kid-btn bg-indigo-900 text-amber-300 border border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">📷 رفع صورة المطور<input type="file" id="syriacDevPhotoInput" accept="image/*" class="hidden" /></label><button type="button" id="syriacDevPhotoRemoveBtn" class="hidden text-xs font-black text-rose-700">إزالة الصورة</button></div>
+                            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3"><img id="syriacLogoPreview" alt="معاينة الشعار" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-amber-400" /><label class="kid-btn bg-amber-400 text-indigo-950 border border-indigo-950 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">🖼️ رفع شعار الموقع<input type="file" id="syriacLogoInput" accept="image/*" class="hidden" /></label><button type="button" id="syriacLogoRemoveBtn" class="hidden text-xs font-black text-rose-700">استعادة الشعار الافتراضي</button></div>
+                    </div>
+                    <div class="bg-emerald-50/70 border-2 border-emerald-300 rounded-3xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2"><h4 class="text-sm sm:text-base font-black text-indigo-950">📱 رابط وإعلان تطبيق السرياني</h4><label class="flex items-center gap-1.5 text-xs font-black text-emerald-900 bg-white px-3 py-1.5 rounded-xl border border-emerald-300"><input type="checkbox" id="syriacApkEnabledInput" /> إظهار الإعلان</label></div>
+                        <label class="text-xs font-extrabold text-slate-700 block">رابط التطبيق<input type="url" id="syriacApkUrlInput" dir="ltr" placeholder="https://..." class="mt-1 w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" /></label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="text-xs font-extrabold text-slate-700">عنوان الإعلان<input id="syriacApkTitleInput" maxlength="70" class="mt-1 w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold" /></label><label class="text-xs font-extrabold text-slate-700">النص التوضيحي<input id="syriacApkSubtitleInput" maxlength="100" class="mt-1 w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold" /></label></div>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 space-y-3"><h4 class="text-sm sm:text-base font-black text-indigo-950">✒️ الإمضاء على شهادة التقدير</h4><label class="flex items-center gap-2 bg-white border border-amber-200 rounded-xl p-3 text-xs font-bold"><input type="radio" name="syriacSigMode" id="syriacSigDefault" value="default" checked /> الإمضاء السرياني الافتراضي</label><div class="flex flex-wrap items-center gap-3 bg-white border border-amber-200 rounded-2xl p-3"><img id="syriacSigPreview" alt="معاينة الإمضاء" class="hidden max-h-16 object-contain" /><label class="kid-btn bg-indigo-900 text-amber-300 border border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">✒️ رفع صورة إمضاء<input type="file" id="syriacSigInput" accept="image/*" class="hidden" /></label><label class="flex items-center gap-2 text-xs font-bold"><input type="radio" name="syriacSigMode" id="syriacSigCustom" value="custom" /> استخدام الإمضاء المرفوعة</label><button type="button" id="syriacSigRemoveBtn" class="hidden text-xs font-black text-rose-700">حذف الصورة</button></div></div>
+                    <div class="bg-indigo-50 border-2 border-indigo-200 rounded-3xl p-4 space-y-3"><h4 class="text-sm sm:text-base font-black text-indigo-950">📦 النسخ الاحتياطي للسرياني</h4><p class="text-xs font-bold text-slate-600">يشمل بيانات الموقع والطلاب والأسئلة وبطاقات الشكر والتسجيلات الصوتية.</p><div class="flex flex-wrap gap-2"><button type="button" id="exportSyriacBackupBtn" class="kid-btn bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-black">⬇️ تصدير نسخة احتياطية</button><label class="kid-btn bg-indigo-900 text-amber-300 px-4 py-2 rounded-xl text-xs font-black cursor-pointer">⬆️ استيراد نسخة احتياطية<input type="file" id="importSyriacBackupInput" accept=".json,application/json" class="hidden" /></label></div></div>
+                    <button type="button" id="saveSyriacCustomizationBtn" class="kid-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-800 rounded-2xl py-3 font-black text-sm">💾 حفظ إعدادات الموقع</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1884,6 +1918,17 @@
            0. المزامنة السحابية (Firebase Firestore + Google Auth)
            ===================================================================== */
         const SYRIAC_APP_ID = 'syriac-kids-school';
+        const SYRIAC_SITE_CUSTOMIZATION_KEY = 'syriac_school_site_customization_v1';
+        const syriacSiteCustomization = {
+            devName: 'بولا المختار',
+            devRole: 'خادم ومهتم بتعليم اللغات الكنسية للأطفال',
+            devBio: 'أهلاً بكم في «مدرسة السرياني الصغيرة»! امتداداً لمدرسة القبطي الصغيرة، صُمم هذا الموقع لمساعدة أطفالنا على حب وتعلّم اللغة السريانية الأصيلة بطريقة تفاعلية ممتعة تجمع بين الرسم والنطق والألعاب والألحان.',
+            devPhoto: '', siteLogo: '', apkEnabled: false, apkUrl: '',
+            apkTitle: 'تطبيق مدرسة السرياني الصغيرة',
+            apkSubtitle: 'تعلّم اللغة السريانية باللعب والرسم من هاتفك.',
+            signatureMode: 'default', signatureImage: ''
+        };
+        let apkBannerDismissedSession = false;
         const OWNER_SUPER_ADMIN_EMAIL = 'pola.elmukhtar.3011@gmail.com';
         const EMBEDDED_FIREBASE_CONFIG = {
             apiKey: "AIzaSyBz8Bdj5gsndnYFIVRGq4IiOJkoc-G7b7A",
@@ -1946,6 +1991,12 @@
                         if (s.gamePoints) scoringRules.gamePoints = Number(s.gamePoints);
                         if (s.grammarPoints) scoringRules.grammarPoints = Number(s.grammarPoints);
                         if (Array.isArray(s.subAdmins)) { subAdminsList = s.subAdmins; try { localStorage.setItem(SUBADMINS_STORAGE_KEY, JSON.stringify(subAdminsList)); } catch (e) {} if (isAdminAuthenticated && adminRole === 'super') renderSubAdminsList(); }
+                        if (s.siteCustomization && typeof s.siteCustomization === 'object') {
+                            Object.assign(syriacSiteCustomization, s.siteCustomization);
+                            persistSyriacSiteCustomizationLocal();
+                            renderSyriacSiteCustomization();
+                            syncSyriacCustomizationAdminInputs();
+                        }
                         if (Array.isArray(s.thanksCards)) {
                             syriacThanksCards = s.thanksCards;
                             saveSyriacThanksLocal();
@@ -3194,9 +3245,36 @@
             cCtx.fillStyle = '#d97706'; cCtx.font = 'bold 40px Cairo, sans-serif';
             cCtx.fillText(`⭐ الرصيد: ${totalStars} نجمة ⭐`, 600, 600);
             cCtx.fillStyle = '#475569'; cCtx.font = 'bold 22px Cairo, sans-serif';
-            cCtx.fillText(`تاريخ الإصدار: ${new Date().toLocaleDateString('ar-EG')} • إشراف: بولا المختار`, 600, 730);
-            document.getElementById('certPreviewContainer').classList.remove('hidden');
-            playChime('win'); triggerConfetti();
+            cCtx.textAlign = 'right';
+            cCtx.fillText(`تاريخ الإصدار: ${new Date().toLocaleDateString('ar-EG')}`, 470, 735);
+            const drawSignature = () => {
+                cCtx.save();
+                if (syriacSiteCustomization.signatureMode === 'custom' && syriacSiteCustomization.signatureImage) {
+                    const img = new Image();
+                    img.onload = () => {
+                        const ratio = Math.min(210 / (img.width || 210), 72 / (img.height || 72));
+                        cCtx.drawImage(img, 760 - (img.width * ratio) / 2, 705 - img.height * ratio, img.width * ratio, img.height * ratio);
+                        finishCertificate();
+                    };
+                    img.onerror = () => { drawDefaultSignature(); finishCertificate(); };
+                    img.src = syriacSiteCustomization.signatureImage;
+                    cCtx.restore();
+                    return;
+                }
+                drawDefaultSignature();
+                cCtx.restore();
+                finishCertificate();
+            };
+            const drawDefaultSignature = () => {
+                cCtx.save(); cCtx.strokeStyle = '#1e3a8a'; cCtx.lineWidth = 2.8; cCtx.lineCap = 'round';
+                cCtx.beginPath(); cCtx.moveTo(650, 700); cCtx.bezierCurveTo(690, 665, 730, 710, 760, 678); cCtx.bezierCurveTo(790, 650, 820, 705, 860, 682); cCtx.stroke();
+                cCtx.fillStyle = '#1e1b4b'; cCtx.font = 'italic bold 26px Cairo, sans-serif'; cCtx.textAlign = 'center'; cCtx.fillText(syriacSiteCustomization.devName || 'بولا المختار', 760, 730); cCtx.restore();
+            };
+            const finishCertificate = () => {
+                document.getElementById('certPreviewContainer').classList.remove('hidden');
+                playChime('win'); triggerConfetti();
+            };
+            drawSignature();
         }
         document.getElementById('generateSyriacCertBtn')?.addEventListener('click', generateSyriacCertificate);
         document.getElementById('downloadSyriacCertBtn')?.addEventListener('click', () => {
@@ -4720,7 +4798,8 @@
                 weekly: hasAdminPermission('questions'),
                 scoring: hasAdminPermission('scoring'),
                 studio: hasAdminPermission('studio'),
-                settings: adminRole === 'super'
+                settings: adminRole === 'super',
+                customization: adminRole === 'super'
             };
             let firstAllowed = null;
             document.querySelectorAll('.admin-main-tab-btn').forEach(btn => {
@@ -4733,6 +4812,7 @@
 
         function openAdminDashboard() {
             renderAdminQuestionsList(); renderAdminPlayersList(); renderStudioList(currentStudioTab); renderSubAdminsList(); renderSyriacThanksAdminList(); applyAdminRolePermissionsUI();
+            syncSyriacCustomizationAdminInputs();
             document.getElementById('ruleDrawPoints').value = scoringRules.drawPoints;
             document.getElementById('ruleGamePoints').value = scoringRules.gamePoints;
             document.getElementById('ruleGrammarPoints').value = scoringRules.grammarPoints;
@@ -4746,6 +4826,7 @@
                 btn.className = 'admin-main-tab-btn bg-amber-400 text-indigo-950 border-2 border-white rounded-xl py-2 px-2 text-xs sm:text-sm font-black flex items-center justify-center gap-1';
                 document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
                 document.getElementById(`admin-tab-${btn.dataset.adminTab}`).classList.remove('hidden');
+                if (btn.dataset.adminTab === 'customization') syncSyriacCustomizationAdminInputs();
             });
         });
         document.getElementById('addWeeklyQuestionBtn').addEventListener('click', () => {
@@ -4824,6 +4905,152 @@
                 showToast('⚠️', 'تم حفظ البطاقات على هذا الجهاز، وتعذرت المزامنة السحابية.');
             }
         }
+
+        function persistSyriacSiteCustomizationLocal() {
+            try { localStorage.setItem(SYRIAC_SITE_CUSTOMIZATION_KEY, JSON.stringify(syriacSiteCustomization)); }
+            catch (e) { showToast('⚠️', 'التخزين ممتلئ. جرّب صورة أصغر.'); }
+        }
+        function restoreSyriacSiteCustomizationLocal() {
+            try {
+                const raw = localStorage.getItem(SYRIAC_SITE_CUSTOMIZATION_KEY);
+                if (raw) Object.assign(syriacSiteCustomization, JSON.parse(raw));
+            } catch (e) {}
+            renderSyriacSiteCustomization();
+        }
+        function renderApkAnnouncementBanner() {
+            const banner = document.getElementById('apkAnnouncementBanner');
+            const link = document.getElementById('apkDownloadLink');
+            if (!banner || !link) return;
+            let url = (syriacSiteCustomization.apkUrl || '').trim();
+            if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+            if (!apkBannerDismissedSession && syriacSiteCustomization.apkEnabled && url) {
+                link.href = url;
+                document.getElementById('apkBannerTitle').textContent = syriacSiteCustomization.apkTitle || 'تطبيق مدرسة السرياني الصغيرة';
+                document.getElementById('apkBannerSubtitle').textContent = syriacSiteCustomization.apkSubtitle || '';
+                banner.classList.remove('hidden');
+            } else banner.classList.add('hidden');
+        }
+        function renderSyriacSiteCustomization() {
+            const logoDefault = document.getElementById('siteLogoDefault');
+            const logoImg = document.getElementById('siteLogoCustomImg');
+            if (logoDefault && logoImg) {
+                if (syriacSiteCustomization.siteLogo) { logoImg.src = syriacSiteCustomization.siteLogo; logoImg.classList.remove('hidden'); logoDefault.classList.add('hidden'); }
+                else { logoImg.classList.add('hidden'); logoDefault.classList.remove('hidden'); }
+            }
+            const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value || ''; };
+            setText('aboutDevName', syriacSiteCustomization.devName || 'بولا المختار');
+            setText('aboutDevRole', syriacSiteCustomization.devRole);
+            setText('aboutDevBio', syriacSiteCustomization.devBio);
+            setText('aboutDevBadge', `${syriacSiteCustomization.devName || 'بولا المختار'} • مصمم ومطور الموقع`);
+            const photo = document.getElementById('aboutDevAvatarImg');
+            const fallback = document.getElementById('aboutDevAvatarFallback');
+            if (photo && fallback) {
+                if (syriacSiteCustomization.devPhoto) { photo.src = syriacSiteCustomization.devPhoto; photo.classList.remove('hidden'); fallback.classList.add('hidden'); }
+                else { photo.classList.add('hidden'); fallback.classList.remove('hidden'); }
+            }
+            renderApkAnnouncementBanner();
+        }
+        function syncSyriacCustomizationAdminInputs() {
+            const values = {
+                syriacDevNameInput: syriacSiteCustomization.devName, syriacDevRoleInput: syriacSiteCustomization.devRole,
+                syriacDevBioInput: syriacSiteCustomization.devBio, syriacApkEnabledInput: syriacSiteCustomization.apkEnabled,
+                syriacApkUrlInput: syriacSiteCustomization.apkUrl, syriacApkTitleInput: syriacSiteCustomization.apkTitle,
+                syriacApkSubtitleInput: syriacSiteCustomization.apkSubtitle
+            };
+            Object.entries(values).forEach(([id, value]) => { const el = document.getElementById(id); if (el) { if (el.type === 'checkbox') el.checked = Boolean(value); else el.value = value || ''; } });
+            const setPreview = (id, removeId, value) => {
+                const img = document.getElementById(id), remove = document.getElementById(removeId);
+                if (!img) return;
+                if (value) { img.src = value; img.classList.remove('hidden'); } else { img.removeAttribute('src'); img.classList.add('hidden'); }
+                if (remove) remove.classList.toggle('hidden', !value);
+            };
+            setPreview('syriacDevPhotoPreview', 'syriacDevPhotoRemoveBtn', syriacSiteCustomization.devPhoto);
+            setPreview('syriacLogoPreview', 'syriacLogoRemoveBtn', syriacSiteCustomization.siteLogo);
+            setPreview('syriacSigPreview', 'syriacSigRemoveBtn', syriacSiteCustomization.signatureImage);
+            const custom = document.getElementById('syriacSigCustom'), standard = document.getElementById('syriacSigDefault');
+            if (custom) custom.checked = syriacSiteCustomization.signatureMode === 'custom';
+            if (standard) standard.checked = syriacSiteCustomization.signatureMode !== 'custom';
+        }
+        async function pushSyriacSiteCustomizationCloud() {
+            if (!fbReady || !fbDb || !fbMods || !fbAuth?.currentUser) return;
+            try {
+                await fbMods.setDoc(fbMods.doc(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_settings', 'global'), { siteCustomization: syriacSiteCustomization }, { merge: true });
+            } catch (e) { showToast('⚠️', 'تم الحفظ على هذا الجهاز، وتعذرت المزامنة السحابية.'); }
+        }
+        const compressSyriacBrandImage = (file, maxEdge, preserveAlpha) => new Promise((resolve, reject) => {
+            const reader = new FileReader(); reader.onerror = reject;
+            reader.onload = () => {
+                const image = new Image(); image.onerror = reject;
+                image.onload = () => {
+                    const scale = Math.min(1, maxEdge / Math.max(image.width, image.height));
+                    const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(image.width * scale)); canvas.height = Math.max(1, Math.round(image.height * scale));
+                    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL(preserveAlpha ? 'image/png' : 'image/jpeg', 0.84));
+                };
+                image.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        });
+        const attachSyriacBrandImage = (inputId, field, previewId, maxEdge, preserveAlpha) => {
+            document.getElementById(inputId)?.addEventListener('change', async event => {
+                const file = event.target.files?.[0]; if (!file) return;
+                try {
+                    syriacSiteCustomization[field] = await compressSyriacBrandImage(file, maxEdge, preserveAlpha);
+                    if (field === 'signatureImage') syriacSiteCustomization.signatureMode = 'custom';
+                    syncSyriacCustomizationAdminInputs(); showToast('✅', 'تم تحميل الصورة. اضغط حفظ لتأكيدها.');
+                } catch (e) { showToast('⚠️', 'تعذر تحميل الصورة. جرّب ملفاً آخر.'); }
+                event.target.value = '';
+            });
+        };
+        attachSyriacBrandImage('syriacDevPhotoInput', 'devPhoto', 'syriacDevPhotoPreview', 420, false);
+        attachSyriacBrandImage('syriacLogoInput', 'siteLogo', 'syriacLogoPreview', 360, true);
+        attachSyriacBrandImage('syriacSigInput', 'signatureImage', 'syriacSigPreview', 480, true);
+        document.getElementById('syriacDevPhotoRemoveBtn')?.addEventListener('click', () => { syriacSiteCustomization.devPhoto = ''; syncSyriacCustomizationAdminInputs(); });
+        document.getElementById('syriacLogoRemoveBtn')?.addEventListener('click', () => { syriacSiteCustomization.siteLogo = ''; syncSyriacCustomizationAdminInputs(); });
+        document.getElementById('syriacSigRemoveBtn')?.addEventListener('click', () => { syriacSiteCustomization.signatureImage = ''; syriacSiteCustomization.signatureMode = 'default'; syncSyriacCustomizationAdminInputs(); });
+        document.querySelectorAll('input[name="syriacSigMode"]').forEach(radio => radio.addEventListener('change', () => { syriacSiteCustomization.signatureMode = radio.value; }));
+        document.getElementById('syriacApkUrlInput')?.addEventListener('input', event => { if (event.target.value.trim()) document.getElementById('syriacApkEnabledInput').checked = true; });
+        document.getElementById('closeApkBannerBtn')?.addEventListener('click', () => { apkBannerDismissedSession = true; renderApkAnnouncementBanner(); });
+        document.getElementById('saveSyriacCustomizationBtn')?.addEventListener('click', async () => {
+            if (!isAdminAuthenticated || adminRole !== 'super') return;
+            syriacSiteCustomization.devName = document.getElementById('syriacDevNameInput').value.trim() || 'بولا المختار';
+            syriacSiteCustomization.devRole = document.getElementById('syriacDevRoleInput').value.trim();
+            syriacSiteCustomization.devBio = document.getElementById('syriacDevBioInput').value.trim();
+            syriacSiteCustomization.apkEnabled = document.getElementById('syriacApkEnabledInput').checked;
+            syriacSiteCustomization.apkUrl = document.getElementById('syriacApkUrlInput').value.trim();
+            syriacSiteCustomization.apkTitle = document.getElementById('syriacApkTitleInput').value.trim() || 'تطبيق مدرسة السرياني الصغيرة';
+            syriacSiteCustomization.apkSubtitle = document.getElementById('syriacApkSubtitleInput').value.trim() || 'تعلّم اللغة السريانية باللعب والرسم من هاتفك.';
+            syriacSiteCustomization.signatureMode = document.getElementById('syriacSigCustom').checked ? 'custom' : 'default';
+            apkBannerDismissedSession = false; persistSyriacSiteCustomizationLocal(); renderSyriacSiteCustomization();
+            await pushSyriacSiteCustomizationCloud(); showToast('💾', 'تم حفظ إعدادات موقع السرياني.');
+        });
+        document.getElementById('exportSyriacBackupBtn')?.addEventListener('click', async () => {
+            if (!isAdminAuthenticated || adminRole !== 'super') return;
+            const recordings = {};
+            for (const [key, entry] of customAudioMap.entries()) recordings[key] = await new Promise(resolve => { const reader = new FileReader(); reader.onloadend = () => resolve(reader.result); reader.readAsDataURL(entry.blob); });
+            const players = Array.from(playersDirectory.values());
+            const backup = { app: 'SyriacKidsSchoolFullBackup', version: 1, exportedAt: new Date().toISOString(), siteCustomization: syriacSiteCustomization, thanksCards: syriacThanksCards, scoringRules, weeklyQuestions, players, localState: localStorage.getItem(LOCAL_STORAGE_KEY), recordings };
+            const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }));
+            const link = document.createElement('a'); link.href = url; link.download = `syriac_school_backup_${getTodayDateKey()}.json`; link.click(); URL.revokeObjectURL(url); showToast('📦', 'تم تصدير نسخة السرياني الاحتياطية.');
+        });
+        document.getElementById('importSyriacBackupInput')?.addEventListener('change', async event => {
+            const file = event.target.files?.[0]; if (!file || !isAdminAuthenticated || adminRole !== 'super') return;
+            try {
+                const backup = JSON.parse(await file.text());
+                if (backup.app !== 'SyriacKidsSchoolFullBackup') throw new Error('wrong_backup');
+                if (backup.siteCustomization && typeof backup.siteCustomization === 'object') Object.assign(syriacSiteCustomization, backup.siteCustomization);
+                if (Array.isArray(backup.thanksCards)) syriacThanksCards = backup.thanksCards;
+                if (backup.scoringRules) Object.assign(scoringRules, backup.scoringRules);
+                if (Array.isArray(backup.weeklyQuestions)) weeklyQuestions = backup.weeklyQuestions;
+                if (Array.isArray(backup.players)) backup.players.forEach(player => { if (player?.id) playersDirectory.set(player.id, player); });
+                if (backup.localState) localStorage.setItem(LOCAL_STORAGE_KEY, backup.localState);
+                persistSyriacSiteCustomizationLocal(); saveSyriacThanksLocal(); persistLocalState();
+                renderSyriacSiteCustomization(); syncSyriacCustomizationAdminInputs(); renderSyriacThanksCards(); renderSyriacThanksAdminList(); renderWeeklyQuestions(); renderAdminQuestionsList(); renderLeaderboard(); renderAdminPlayersList();
+                for (const [key, dataUrl] of Object.entries(backup.recordings || {})) { const response = await fetch(dataUrl); await saveRecordingToDB(key, await response.blob()); }
+                await pushSyriacSiteCustomizationCloud(); await pushSyriacThanksCloud(); showToast('✅', 'تم استيراد نسخة السرياني الاحتياطية.');
+            } catch (e) { showToast('⚠️', 'ملف النسخة الاحتياطية غير صالح أو ليس خاصاً بالسرياني.'); }
+            event.target.value = '';
+        });
         function renderSyriacThanksCards() {
             const section = document.getElementById('thanksCardsSection');
             const grid = document.getElementById('thanksCardsGrid');
@@ -5030,6 +5257,7 @@
         });
 
         window.addEventListener('load', async () => {
+            restoreSyriacSiteCustomizationLocal();
             loadSyriacThanksLocal();
             loadDailyHubState();
             updateMascotEvolution(totalStars);
