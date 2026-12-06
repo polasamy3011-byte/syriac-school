@@ -185,7 +185,7 @@
     <!-- ==========================================
          1. الشريط العلوي (Navbar)
          ========================================== -->
-    <header class="bg-gradient-to-l from-indigo-950 via-blue-900 to-indigo-950 text-white border-b-4 border-amber-400 shadow-lg sticky top-0 z-40">
+    <header class="bg-gradient-to-l from-[#10103f] via-indigo-900 to-[#152c69] text-white border-b-4 border-amber-400 shadow-[0_8px_28px_rgba(30,27,75,0.35)] sticky top-0 z-40 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-2.5 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
 
             <!-- الشعار واسم المدرسة + عداد النجوم على الموبايل -->
@@ -197,7 +197,7 @@
                     </div>
                     <div class="min-w-0">
                         <h1 class="text-base sm:text-2xl font-black text-amber-300 tracking-wide leading-tight truncate">
-                            مدرسة السرياني الصغيرة
+                            <span class="bg-gradient-to-l from-amber-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent drop-shadow-sm">مدرسة السرياني الصغيرة</span>
                         </h1>
                         <p class="text-[11px] sm:text-sm text-blue-100 font-bold truncate">
                             تعلم اللغة السريانية (الآرامية) باللعب والرسم
@@ -1424,7 +1424,7 @@
              القسم 10: عن المطور
              ====================================== -->
         <section id="section-about" class="app-section hidden space-y-5">
-            <div class="manuscript-card rounded-3xl p-5 sm:p-7">
+            <div class="manuscript-card rounded-3xl p-5 sm:p-7 border-2 border-amber-400 shadow-xl">
                 <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-7">
                     <div class="shrink-0 relative">
                         <div id="aboutDevAvatarFallback" class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-amber-400 to-amber-600 border-4 border-indigo-950 flex items-center justify-center text-5xl shadow-lg">
@@ -1447,6 +1447,10 @@
                         </p>
                     </div>
                 </div>
+            </div>
+            <div class="rounded-3xl border-2 border-amber-300 bg-gradient-to-br from-white via-amber-50 to-yellow-100 p-4 sm:p-5 shadow-lg">
+                <div class="flex items-center justify-center gap-2 mb-3"><span class="text-xl">✨</span><h3 class="text-base sm:text-lg font-black text-indigo-950">تواصل معي</h3><span class="text-xl">✨</span></div>
+                <div id="aboutDevSocialLinks" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
             </div>
         </section>
 
@@ -1684,8 +1688,8 @@
                 <button data-admin-tab="weekly" class="admin-main-tab-btn bg-amber-400 text-indigo-950 border-2 border-white rounded-xl py-2 px-2 text-xs sm:text-sm font-black flex items-center justify-center gap-1"><span>📝</span><span>إدارة الأسئلة</span></button>
                 <button data-admin-tab="scoring" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>👥</span><span>الحسابات والسكور</span></button>
                 <button data-admin-tab="studio" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>🎙️</span><span>استوديو الصوت (<span id="recordedCountBadge">0</span>)</span></button>
-                <button data-admin-tab="settings" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>⚙️</span><span>قواعد النقاط</span></button>
-                <button data-admin-tab="customization" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>🎨</span><span>تخصيص الموقع</span></button>
+                <button data-admin-tab="settings" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>⚙️</span><span>قواعد النقاط والرمز</span></button>
+                <button data-admin-tab="customization" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>👑</span><span>المطور والشكر</span></button>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-5 bg-[#FFFDF7]">
@@ -1738,7 +1742,7 @@
                 </div>
 
                 <!-- إعدادات النقاط -->
-                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-4">
+                
                     <div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-3">
                         <div>
                             <h4 class="text-sm sm:text-base font-black text-indigo-950">🌟 إدارة بطاقات الشكر والتقدير</h4>
@@ -1844,12 +1848,50 @@
                 </div>
 
                 <div id="admin-tab-customization" class="admin-tab-content hidden space-y-4">
+<div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-3">
+                        <div>
+                            <h4 class="text-sm sm:text-base font-black text-indigo-950">🌟 إدارة بطاقات الشكر والتقدير</h4>
+                            <p class="text-xs font-bold text-slate-600 mt-1">أضف الشكر والتقدير الخاص بمشروع السرياني. اختر صورة وشكل البطاقة، ويمكنك تعديلها أو ترتيبها لاحقًا.</p>
+                        </div>
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <input type="text" id="syriacThanksNameInput" maxlength="80" placeholder="الاسم أو الجهة" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
+                                <input type="text" id="syriacThanksRoleInput" maxlength="100" placeholder="اللقب أو الصفة (اختياري)" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
+                                <div class="sm:col-span-2">
+                                    <label for="syriacThanksLayoutInput" class="text-xs font-extrabold text-slate-700 block mb-1">شكل البطاقة:</label>
+                                    <select id="syriacThanksLayoutInput" class="w-full bg-white border-2 border-indigo-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-black text-indigo-950">
+                                        <option value="featured">👑 بطاقة مميزة كبيرة</option>
+                                        <option value="half" selected>🟦 بطاقة متوسطة (أربع بطاقات في صف الكمبيوتر)</option>
+                                        <option value="wide">📜 بطاقة بالعرض الكامل</option>
+                                    </select>
+                                </div>
+                                <textarea id="syriacThanksTextInput" rows="3" maxlength="900" placeholder="نص الشكر والتقدير" class="sm:col-span-2 w-full bg-white border-2 border-amber-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold text-indigo-950"></textarea>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <img id="syriacThanksPhotoPreview" src="" alt="معاينة الصورة" class="hidden w-12 h-12 rounded-xl object-cover border border-amber-400" />
+                                    <label class="kid-btn bg-white hover:bg-amber-100 text-indigo-950 border border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">📷 رفع صورة<input type="file" id="syriacThanksPhotoInput" accept="image/*" class="hidden" /></label>
+                                    <button type="button" id="syriacThanksPhotoClearBtn" class="hidden text-xs font-black text-rose-700">✕ إزالة الصورة</button>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="cancelSyriacThanksEditBtn" class="hidden kid-btn bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs font-black">إلغاء</button>
+                                    <button type="button" id="saveSyriacThanksBtn" class="kid-btn bg-indigo-900 hover:bg-indigo-800 text-amber-300 border border-amber-400 px-4 py-2 rounded-xl text-xs font-black">➕ إضافة بطاقة شكر</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3">
+                            <span class="text-xs font-black text-indigo-950 block mb-2">↕️ ترتيب البطاقات:</span>
+                            <div id="syriacThanksOrderList" class="space-y-2"></div>
+                        </div>
+                    </div>
+
                     <div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-3">
                         <h4 class="text-sm sm:text-base font-black text-indigo-950">👑 بيانات المطور وهوية الموقع</h4>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <label class="text-xs font-extrabold text-slate-700">اسم المطور<input id="syriacDevNameInput" maxlength="50" class="mt-1 w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" /></label>
                             <label class="text-xs font-extrabold text-slate-700">المسمى أو الخدمة<input id="syriacDevRoleInput" maxlength="80" class="mt-1 w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" /></label>
                             <label class="sm:col-span-2 text-xs font-extrabold text-slate-700">النبذة التعريفية<textarea id="syriacDevBioInput" rows="3" maxlength="700" class="mt-1 w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl p-3 text-sm font-bold text-indigo-950"></textarea></label>
+                            <div class="sm:col-span-2 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-black text-indigo-950">🔗 روابط التواصل والموقع</span><button type="button" id="addDevSocialLinkBtn" class="kid-btn bg-indigo-900 text-amber-300 px-3 py-1.5 rounded-xl text-xs font-black">➕ إضافة رابط</button></div><p class="text-[11px] font-bold text-slate-600">أضف روابطك لتظهر كأيقونات قابلة للضغط أسفل بيانات المطور.</p><div id="adminDevSocialLinksList" class="space-y-2"></div></div>
                             <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-amber-50/60 border border-amber-200 rounded-2xl p-3"><img id="syriacDevPhotoPreview" alt="معاينة صورة المطور" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-indigo-950" /><label class="kid-btn bg-indigo-900 text-amber-300 border border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">📷 رفع صورة المطور<input type="file" id="syriacDevPhotoInput" accept="image/*" class="hidden" /></label><button type="button" id="syriacDevPhotoRemoveBtn" class="hidden text-xs font-black text-rose-700">إزالة الصورة</button></div>
                             <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3"><img id="syriacLogoPreview" alt="معاينة الشعار" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-amber-400" /><label class="kid-btn bg-amber-400 text-indigo-950 border border-indigo-950 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">🖼️ رفع شعار الموقع<input type="file" id="syriacLogoInput" accept="image/*" class="hidden" /></label><button type="button" id="syriacLogoRemoveBtn" class="hidden text-xs font-black text-rose-700">استعادة الشعار الافتراضي</button></div>
                     </div>
@@ -1923,7 +1965,7 @@
             devName: 'بولا المختار',
             devRole: 'خادم ومهتم بتعليم اللغات الكنسية للأطفال',
             devBio: 'أهلاً بكم في «مدرسة السرياني الصغيرة»! امتداداً لمدرسة القبطي الصغيرة، صُمم هذا الموقع لمساعدة أطفالنا على حب وتعلّم اللغة السريانية الأصيلة بطريقة تفاعلية ممتعة تجمع بين الرسم والنطق والألعاب والألحان.',
-            devPhoto: '', siteLogo: '', apkEnabled: false, apkUrl: '',
+            devPhoto: '', siteLogo: '', socialLinks: [], apkEnabled: false, apkUrl: '',
             apkTitle: 'تطبيق مدرسة السرياني الصغيرة',
             apkSubtitle: 'تعلّم اللغة السريانية باللعب والرسم من هاتفك.',
             signatureMode: 'default', signatureImage: ''
@@ -4942,6 +4984,7 @@
             setText('aboutDevRole', syriacSiteCustomization.devRole);
             setText('aboutDevBio', syriacSiteCustomization.devBio);
             setText('aboutDevBadge', `${syriacSiteCustomization.devName || 'بولا المختار'} • مصمم ومطور الموقع`);
+            renderDeveloperSocialLinks('aboutDevSocialLinks', syriacSiteCustomization.socialLinks);
             const photo = document.getElementById('aboutDevAvatarImg');
             const fallback = document.getElementById('aboutDevAvatarFallback');
             if (photo && fallback) {
@@ -4950,6 +4993,54 @@
             }
             renderApkAnnouncementBanner();
         }
+        const DEVELOPER_LINK_TYPES = {
+            facebook: { label: 'فيسبوك', icon: '📘', color: 'bg-blue-600 hover:bg-blue-700' },
+            instagram: { label: 'إنستجرام', icon: '📸', color: 'bg-pink-600 hover:bg-pink-700' },
+            whatsapp: { label: 'واتساب', icon: '💬', color: 'bg-emerald-600 hover:bg-emerald-700' },
+            youtube: { label: 'يوتيوب', icon: '▶️', color: 'bg-red-600 hover:bg-red-700' },
+            website: { label: 'موقعي', icon: '🌐', color: 'bg-indigo-700 hover:bg-indigo-800' },
+            other: { label: 'رابط آخر', icon: '🔗', color: 'bg-slate-700 hover:bg-slate-800' }
+        };
+        function normalizeDeveloperLinkUrl(value) {
+            const raw = String(value || '').trim(); if (!raw) return '';
+            try { const normalized = raw.startsWith('@') ? `https://www.instagram.com/${raw.slice(1)}/` : /^\+?[\d\s()-]{7,}$/.test(raw) ? `https://wa.me/${raw.replace(/\D/g, '')}` : (/^(https?:\/\/|mailto:|tel:|whatsapp:)/i.test(raw) ? raw : `https://${raw}`); const url = new URL(normalized); return ['http:', 'https:'].includes(url.protocol) ? url.href : ''; }
+            catch (e) { return ''; }
+        }
+        function renderDeveloperSocialLinks(containerId, links) {
+            const container = document.getElementById(containerId); if (!container) return;
+            container.replaceChildren();
+            (Array.isArray(links) ? links : []).forEach(item => {
+                const type = DEVELOPER_LINK_TYPES[item.type] || DEVELOPER_LINK_TYPES.other, href = normalizeDeveloperLinkUrl(item.url);
+                if (!href) return;
+                const link = document.createElement('a'); link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+                link.className = `inline-flex min-h-[58px] items-center justify-center gap-2 ${type.color} text-white border-2 border-white rounded-2xl px-3 py-3 text-sm sm:text-base font-black shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all`;
+                link.setAttribute('aria-label', `${type.label}: ${item.label || type.label}`);
+                link.innerHTML = `<span aria-hidden="true" class="text-xl sm:text-2xl leading-none">${type.icon}</span><span class="whitespace-nowrap">${escapeHtml(item.label || type.label)}</span>`;
+                container.appendChild(link);
+            });
+        }
+        function renderDeveloperSocialLinksAdmin() {
+            const list = document.getElementById('adminDevSocialLinksList'); if (!list) return;
+            list.replaceChildren();
+            if (!Array.isArray(syriacSiteCustomization.socialLinks)) syriacSiteCustomization.socialLinks = [];
+            syriacSiteCustomization.socialLinks.forEach((item, index) => {
+                const row = document.createElement('div'); row.className = 'grid grid-cols-1 sm:grid-cols-[120px_1fr_1.5fr_auto] gap-2 bg-white border border-indigo-200 rounded-xl p-2';
+                const type = document.createElement('select'); type.className = 'bg-white border border-amber-300 rounded-lg px-2 py-2 text-xs font-bold text-indigo-950';
+                Object.entries(DEVELOPER_LINK_TYPES).forEach(([value, meta]) => { const option = document.createElement('option'); option.value = value; option.textContent = `${meta.icon} ${meta.label}`; type.appendChild(option); });
+                type.value = DEVELOPER_LINK_TYPES[item.type] ? item.type : 'other';
+                const name = document.createElement('input'); name.type = 'text'; name.maxLength = 40; name.placeholder = 'الاسم الظاهر (اختياري)'; name.value = item.label || ''; name.className = 'min-w-0 bg-white border border-amber-300 rounded-lg px-2 py-2 text-xs font-bold';
+                const url = document.createElement('input'); url.type = 'url'; url.dir = 'ltr'; url.placeholder = 'https://...'; url.value = item.url || ''; url.className = 'min-w-0 bg-white border border-amber-300 rounded-lg px-2 py-2 text-xs font-bold text-left';
+                type.addEventListener('change', () => { item.type = type.value; }); name.addEventListener('input', () => { item.label = name.value.trim(); }); url.addEventListener('input', () => { item.url = url.value.trim(); });
+                url.addEventListener('blur', () => { const raw = url.value.trim(); if (!raw) return; if (item.type === 'whatsapp' && /^\+?[\d\s()-]{7,}$/.test(raw)) item.url = `https://wa.me/${raw.replace(/\D/g, '')}`; else if (item.type === 'instagram' && raw.startsWith('@')) item.url = `https://www.instagram.com/${raw.slice(1)}/`; else if (!/^https?:\/\//i.test(raw)) item.url = `https://${raw}`; url.value = item.url; });
+                const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '🗑️'; remove.title = 'حذف الرابط'; remove.className = 'kid-btn bg-rose-100 border border-rose-300 rounded-lg px-3 py-2 text-xs';
+                remove.addEventListener('click', () => { syriacSiteCustomization.socialLinks.splice(index, 1); renderDeveloperSocialLinksAdmin(); });
+                row.append(type, name, url, remove); list.appendChild(row);
+            });
+        }
+        document.getElementById('addDevSocialLinkBtn')?.addEventListener('click', () => {
+            if (!Array.isArray(syriacSiteCustomization.socialLinks)) syriacSiteCustomization.socialLinks = [];
+            syriacSiteCustomization.socialLinks.push({ type: 'facebook', label: '', url: '' }); renderDeveloperSocialLinksAdmin();
+        });
         function syncSyriacCustomizationAdminInputs() {
             const values = {
                 syriacDevNameInput: syriacSiteCustomization.devName, syriacDevRoleInput: syriacSiteCustomization.devRole,
@@ -4958,6 +5049,7 @@
                 syriacApkSubtitleInput: syriacSiteCustomization.apkSubtitle
             };
             Object.entries(values).forEach(([id, value]) => { const el = document.getElementById(id); if (el) { if (el.type === 'checkbox') el.checked = Boolean(value); else el.value = value || ''; } });
+            renderDeveloperSocialLinksAdmin();
             const setPreview = (id, removeId, value) => {
                 const img = document.getElementById(id), remove = document.getElementById(removeId);
                 if (!img) return;
@@ -5016,6 +5108,7 @@
             syriacSiteCustomization.devName = document.getElementById('syriacDevNameInput').value.trim() || 'بولا المختار';
             syriacSiteCustomization.devRole = document.getElementById('syriacDevRoleInput').value.trim();
             syriacSiteCustomization.devBio = document.getElementById('syriacDevBioInput').value.trim();
+            syriacSiteCustomization.socialLinks = (Array.isArray(syriacSiteCustomization.socialLinks) ? syriacSiteCustomization.socialLinks : []).map(item => ({ type: DEVELOPER_LINK_TYPES[item.type] ? item.type : 'other', label: String(item.label || '').trim().slice(0, 40), url: String(item.url || '').trim().slice(0, 500) })).filter(item => item.url);
             syriacSiteCustomization.apkEnabled = document.getElementById('syriacApkEnabledInput').checked;
             syriacSiteCustomization.apkUrl = document.getElementById('syriacApkUrlInput').value.trim();
             syriacSiteCustomization.apkTitle = document.getElementById('syriacApkTitleInput').value.trim() || 'تطبيق مدرسة السرياني الصغيرة';

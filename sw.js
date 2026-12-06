@@ -1,4 +1,4 @@
-const CACHE_NAME = 'syriac-school-offline-v4';
+const CACHE_NAME = 'syriac-school-offline-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './syriac_school_icon_512x512.png'];
 
 self.addEventListener('install', (e) => {
