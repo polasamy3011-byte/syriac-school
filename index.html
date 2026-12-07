@@ -1742,43 +1742,7 @@
                 </div>
 
                 <!-- إعدادات النقاط -->
-                
-                    <div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-3">
-                        <div>
-                            <h4 class="text-sm sm:text-base font-black text-indigo-950">🌟 إدارة بطاقات الشكر والتقدير</h4>
-                            <p class="text-xs font-bold text-slate-600 mt-1">أضف الشكر والتقدير الخاص بمشروع السرياني. اختر صورة وشكل البطاقة، ويمكنك تعديلها أو ترتيبها لاحقًا.</p>
-                        </div>
-                        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                <input type="text" id="syriacThanksNameInput" maxlength="80" placeholder="الاسم أو الجهة" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
-                                <input type="text" id="syriacThanksRoleInput" maxlength="100" placeholder="اللقب أو الصفة (اختياري)" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
-                                <div class="sm:col-span-2">
-                                    <label for="syriacThanksLayoutInput" class="text-xs font-extrabold text-slate-700 block mb-1">شكل البطاقة:</label>
-                                    <select id="syriacThanksLayoutInput" class="w-full bg-white border-2 border-indigo-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-black text-indigo-950">
-                                        <option value="featured">👑 بطاقة مميزة كبيرة</option>
-                                        <option value="half" selected>🟦 بطاقة متوسطة (أربع بطاقات في صف الكمبيوتر)</option>
-                                        <option value="wide">📜 بطاقة بالعرض الكامل</option>
-                                    </select>
-                                </div>
-                                <textarea id="syriacThanksTextInput" rows="3" maxlength="900" placeholder="نص الشكر والتقدير" class="sm:col-span-2 w-full bg-white border-2 border-amber-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold text-indigo-950"></textarea>
-                            </div>
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <img id="syriacThanksPhotoPreview" src="" alt="معاينة الصورة" class="hidden w-12 h-12 rounded-xl object-cover border border-amber-400" />
-                                    <label class="kid-btn bg-white hover:bg-amber-100 text-indigo-950 border border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">📷 رفع صورة<input type="file" id="syriacThanksPhotoInput" accept="image/*" class="hidden" /></label>
-                                    <button type="button" id="syriacThanksPhotoClearBtn" class="hidden text-xs font-black text-rose-700">✕ إزالة الصورة</button>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" id="cancelSyriacThanksEditBtn" class="hidden kid-btn bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs font-black">إلغاء</button>
-                                    <button type="button" id="saveSyriacThanksBtn" class="kid-btn bg-indigo-900 hover:bg-indigo-800 text-amber-300 border border-amber-400 px-4 py-2 rounded-xl text-xs font-black">➕ إضافة بطاقة شكر</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3">
-                            <span class="text-xs font-black text-indigo-950 block mb-2">↕️ ترتيب البطاقات:</span>
-                            <div id="syriacThanksOrderList" class="space-y-2"></div>
-                        </div>
-                    </div>
+                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-4">
                     <div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-4">
                         <h4 class="text-sm sm:text-base font-black text-indigo-950">⚖️ التحكم في نظام توزيع النقاط:</h4>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1894,6 +1858,7 @@
                             <div class="sm:col-span-2 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-black text-indigo-950">🔗 روابط التواصل والموقع</span><button type="button" id="addDevSocialLinkBtn" class="kid-btn bg-indigo-900 text-amber-300 px-3 py-1.5 rounded-xl text-xs font-black">➕ إضافة رابط</button></div><p class="text-[11px] font-bold text-slate-600">أضف روابطك لتظهر كأيقونات قابلة للضغط أسفل بيانات المطور.</p><div id="adminDevSocialLinksList" class="space-y-2"></div></div>
                             <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-amber-50/60 border border-amber-200 rounded-2xl p-3"><img id="syriacDevPhotoPreview" alt="معاينة صورة المطور" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-indigo-950" /><label class="kid-btn bg-indigo-900 text-amber-300 border border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">📷 رفع صورة المطور<input type="file" id="syriacDevPhotoInput" accept="image/*" class="hidden" /></label><button type="button" id="syriacDevPhotoRemoveBtn" class="hidden text-xs font-black text-rose-700">إزالة الصورة</button></div>
                             <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3"><img id="syriacLogoPreview" alt="معاينة الشعار" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-amber-400" /><label class="kid-btn bg-amber-400 text-indigo-950 border border-indigo-950 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">🖼️ رفع شعار الموقع<input type="file" id="syriacLogoInput" accept="image/*" class="hidden" /></label><button type="button" id="syriacLogoRemoveBtn" class="hidden text-xs font-black text-rose-700">استعادة الشعار الافتراضي</button></div>
+                        </div>
                     </div>
                     <div class="bg-emerald-50/70 border-2 border-emerald-300 rounded-3xl p-4 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2"><h4 class="text-sm sm:text-base font-black text-indigo-950">📱 رابط وإعلان تطبيق السرياني</h4><label class="flex items-center gap-1.5 text-xs font-black text-emerald-900 bg-white px-3 py-1.5 rounded-xl border border-emerald-300"><input type="checkbox" id="syriacApkEnabledInput" /> إظهار الإعلان</label></div>
