@@ -1660,32 +1660,70 @@
         </div>
     </div>
 
-    <!-- نافذة قفل لوحة المشرفين (الدخول بحساب Google فقط للمشرفين والمشرفين المساعدين) -->
+    <!-- نافذة قفل لوحة المشرفين (Google + طرق احتياطية تعمل أوفلاين وأونلاين) -->
     <div id="adminLoginModal" class="modal-backdrop fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="manuscript-card modal-scroll rounded-3xl max-h-[92vh] overflow-y-auto max-w-sm w-full p-6 space-y-4 shadow-2xl text-center relative">
+        <div class="manuscript-card modal-scroll rounded-3xl max-h-[92vh] overflow-y-auto max-w-sm w-full p-6 space-y-3.5 shadow-2xl text-center relative">
             <button id="closeAdminLoginBtn" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-500 hover:text-white font-black text-slate-700 flex items-center justify-center">✕</button>
             <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-950 text-amber-300 border-2 border-amber-400 flex items-center justify-center text-3xl">🔐</div>
             <h3 id="adminGateTitle" class="text-lg sm:text-xl font-black text-indigo-950">دخول لوحة المشرفين</h3>
-            <p id="adminGateHint" class="text-xs font-bold text-slate-600 leading-relaxed">
-                دخول المشرفين والمشرفين المساعدين يتم حصرياً عبر حساب Google (Gmail) المصرح له.
-            </p>
+            <p id="adminGateHint" class="text-xs font-bold text-slate-600">اختر نوع الحساب وأدخل بيانات الدخول المشفرة.</p>
 
-            <button type="button" id="adminGoogleSignInBtn" class="kid-btn w-full bg-white hover:bg-slate-50 text-slate-800 border-2 border-indigo-900 rounded-2xl py-3 px-4 font-black text-xs sm:text-sm shadow flex items-center justify-center gap-2.5">
-                <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
-                <span>دخول المشرفين بحساب Google</span>
+            <!-- الدخول السريع والآمن بحساب Gmail للمشرفين -->
+            <button type="button" id="adminGoogleSignInBtn" class="kid-btn w-full bg-white hover:bg-slate-50 text-slate-800 border-2 border-indigo-900 rounded-2xl py-2.5 px-4 font-black text-xs sm:text-sm shadow flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 shrink-0" width="20" height="20" style="width:20px;height:20px;min-width:20px;" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+                <span>دخول المشرفين بحساب Gmail</span>
+            </button>
+
+            <div class="flex items-center gap-2 text-[11px] font-extrabold text-slate-400">
+                <span class="h-px bg-amber-200 flex-1"></span>
+                <span>أو بالطرق الاحتياطية (تعمل أوفلاين وأونلاين)</span>
+                <span class="h-px bg-amber-200 flex-1"></span>
+            </div>
+
+            <!-- اختيار الرتبة في النظام الهرمي -->
+            <div id="adminRoleSwitchBox" class="grid grid-cols-2 gap-2 bg-amber-50 p-1.5 rounded-2xl border border-amber-300">
+                <button type="button" id="roleSelectSuperBtn" class="bg-indigo-900 text-amber-300 rounded-xl py-1.5 text-xs font-black transition-all">👑 المشرف الرئيسي</button>
+                <button type="button" id="roleSelectSubBtn" class="text-indigo-950 hover:bg-amber-100 rounded-xl py-1.5 text-xs font-extrabold transition-all">🛡️ مشرف مساعد</button>
+            </div>
+
+            <!-- حقل الاسم / البريد / الموبايل الاحتياطي -->
+            <input type="text" id="adminSubUsernameInput" maxlength="60" autocomplete="username" placeholder="رقم الموبايل الاحتياطي أو البريد (اختياري)"
+                class="w-full bg-white border-2 border-indigo-200 focus:border-indigo-900 focus:outline-none rounded-2xl py-2.5 px-4 text-center text-xs sm:text-sm font-black text-indigo-950" />
+
+            <!-- حقل كلمة المرور مع زر إظهار/إخفاء -->
+            <div class="relative">
+                <input
+                    type="password"
+                    id="adminPinInput"
+                    autocomplete="current-password"
+                    placeholder="كلمة المرور أو الرمز السري"
+                    class="w-full bg-white border-2 border-amber-400 focus:border-indigo-900 focus:outline-none rounded-2xl py-3 px-10 text-center text-lg font-black tracking-widest text-indigo-950"
+                />
+                <button type="button" id="toggleAdminPinVisBtn" class="absolute left-3 top-3 text-slate-500 hover:text-indigo-950 text-sm font-black" title="إظهار / إخفاء">👁️</button>
+            </div>
+
+            <input type="password" id="adminPinConfirmInput" placeholder="أعد كتابة الرمز للتأكيد" autocomplete="new-password"
+                class="hidden w-full bg-white border-2 border-amber-400 focus:border-indigo-900 focus:outline-none rounded-2xl py-3 px-4 text-center text-lg font-black tracking-widest text-indigo-950" />
+
+            <div id="adminLockoutWarning" class="hidden bg-rose-50 border border-rose-300 text-rose-800 text-xs font-black rounded-xl p-2"></div>
+
+            <button id="verifyAdminPinBtn" class="kid-btn w-full bg-indigo-900 hover:bg-indigo-800 text-amber-300 border-2 border-amber-400 rounded-2xl py-3 font-black text-sm">
+                🔓 فتح لوحة المشرف
             </button>
         </div>
     </div>
-
-    <!-- لوحة تحكم المشرف -->
+    <!-- لوحة تحكم المشرف الشاملة -->
     <div id="adminDashboardModal" class="modal-backdrop fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-5">
         <div class="manuscript-card rounded-3xl max-w-4xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
             <div class="bg-indigo-950 text-white px-5 py-4 flex items-center justify-between border-b-4 border-amber-400 shrink-0">
                 <div class="flex items-center gap-2.5">
                     <span class="text-2xl sm:text-3xl">🛡️</span>
                     <div>
-                        <h3 class="text-base sm:text-xl font-black text-amber-300">لوحة تحكم المشرف — مدرسة السرياني</h3>
-                        <p class="text-[11px] sm:text-xs font-bold text-blue-200">إدارة الأسئلة، الحسابات، استوديو الصوت، وقواعد النقاط</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-base sm:text-xl font-black text-amber-300">لوحة تحكم المشرفين — مدرسة السرياني</h3>
+                            <span id="adminActiveRoleBadge" class="bg-amber-400 text-indigo-950 text-[11px] font-black px-2.5 py-0.5 rounded-full">👑 المشرف الرئيسي</span>
+                        </div>
+                        <p id="adminActiveRoleDesc" class="text-[11px] sm:text-xs font-bold text-blue-200">صلاحيات كاملة لإدارة المدرسة والمشرفين المساعدين</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -1706,33 +1744,73 @@
                 <!-- إدارة الأسئلة -->
                 <div id="admin-tab-weekly" class="admin-tab-content space-y-5">
                     <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 space-y-3">
-                        <h4 class="text-sm sm:text-base font-black text-indigo-950">➕ إضافة سؤال جديد للطلاب</h4>
+                        <h4 class="text-sm sm:text-base font-black text-indigo-950 flex items-center gap-1.5"><span>➕</span><span>إضافة سؤال جديد للطلاب</span></h4>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="sm:col-span-2">
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">نص السؤال (يمكنك كتابة حروف سريانية أو عربية):</label>
                                 <input type="text" id="newQText" placeholder="مثال: ما معنى كلمة ܫܠܡܐ باللغة العربية؟" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" />
                             </div>
-                            <input type="text" id="newQOpt0" placeholder="الاختيار الأول (أ)" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold" />
-                            <input type="text" id="newQOpt1" placeholder="الاختيار الثاني (ب)" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold" />
-                            <input type="text" id="newQOpt2" placeholder="الاختيار الثالث (ج)" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold" />
+                            <div>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">الاختيار الأول (أ):</label>
+                                <input type="text" id="newQOpt0" placeholder="الاختيار الأول (أ)" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold" />
+                            </div>
+                            <div>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">الاختيار الثاني (ب):</label>
+                                <input type="text" id="newQOpt1" placeholder="الاختيار الثاني (ب)" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold" />
+                            </div>
+                            <div>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">الاختيار الثالث (ج):</label>
+                                <input type="text" id="newQOpt2" placeholder="الاختيار الثالث (ج)" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold" />
+                            </div>
                             <div class="grid grid-cols-2 gap-2">
-                                <select id="newQCorrect" class="w-full bg-white border-2 border-amber-300 rounded-xl px-2 py-2 text-sm font-black text-indigo-950">
-                                    <option value="0">الصحيح: (أ)</option>
-                                    <option value="1">الصحيح: (ب)</option>
-                                    <option value="2">الصحيح: (ج)</option>
-                                </select>
-                                <input type="number" id="newQPoints" value="5" min="1" max="100" class="w-full bg-white border-2 border-amber-300 rounded-xl px-2 py-2 text-sm font-black text-center text-indigo-950" />
+                                <div>
+                                    <label class="text-xs font-extrabold text-slate-700 block mb-1">الإجابة الصحيحة:</label>
+                                    <select id="newQCorrect" class="w-full bg-white border-2 border-amber-300 rounded-xl px-2 py-2 text-sm font-black text-indigo-950">
+                                        <option value="0">الاختيار الأول (أ)</option>
+                                        <option value="1">الاختيار الثاني (ب)</option>
+                                        <option value="2">الاختيار الثالث (ج)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-extrabold text-slate-700 block mb-1">نقاط السؤال:</label>
+                                    <input type="number" id="newQPoints" value="5" min="1" max="100" class="w-full bg-white border-2 border-amber-300 rounded-xl px-2 py-2 text-sm font-black text-center text-indigo-950" />
+                                </div>
                             </div>
                         </div>
-                        <button id="addWeeklyQuestionBtn" class="kid-btn bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-800 rounded-2xl px-5 py-2.5 text-xs sm:text-sm font-black">🚀 نشر السؤال للجميع</button>
+                        <button id="addWeeklyQuestionBtn" class="kid-btn w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-800 rounded-2xl px-5 py-2.5 text-xs sm:text-sm font-black">🚀 نشر السؤال للجميع</button>
                     </div>
-                    <div id="adminQuestionsList" class="space-y-2.5"></div>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-sm sm:text-base font-black text-indigo-950">📋 الأسئلة المنشورة حالياً:</h4>
+                            <button type="button" id="resetAllWeeklyAnswersBtn" class="text-xs font-black text-rose-700 hover:underline">🔄 فتح إعادة الإجابة للطلاب</button>
+                        </div>
+                        <div id="adminQuestionsList" class="space-y-2.5"></div>
+                    </div>
                 </div>
 
                 <!-- الحسابات والسكور -->
                 <div id="admin-tab-scoring" class="admin-tab-content hidden space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <button type="button" id="exportStudentsCsvBtn" class="kid-btn bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-black">📊 تصدير كشف متابعة (Excel)</button>
-                        <button id="resetAllScoresBtn" class="kid-btn bg-amber-500 hover:bg-amber-600 text-indigo-950 px-3.5 py-2 rounded-xl text-xs font-black">🧹 تصفير سكور الجميع</button>
+                    <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="adminClassFilter" class="bg-white border-2 border-indigo-300 rounded-xl px-2.5 py-1.5 text-xs font-black text-indigo-950">
+                                <option value="all">🏫 كل الفصول</option>
+                                <option value="تمهيدي وKG">🐣 تمهيدي وKG</option>
+                                <option value="أولى وتانية ابتدائي">🌱 أولى وتانية ابتدائي</option>
+                                <option value="تالتة ورابعة ابتدائي">🌟 تالتة ورابعة ابتدائي</option>
+                                <option value="خامسة وسادسة ابتدائي">🛡️ خامسة وسادسة ابتدائي</option>
+                                <option value="إعدادي وثانوي">👑 إعدادي وثانوي</option>
+                                <option value="عام / زائر">✨ عام / زائر</option>
+                            </select>
+                            <button type="button" id="exportStudentsCsvBtn" class="kid-btn bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1"><span>📊</span><span>تصدير كشف متابعة (Excel)</span></button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="resetAllScoresBtn" class="kid-btn bg-amber-500 hover:bg-amber-600 text-indigo-950 px-3.5 py-2 rounded-xl text-xs font-black">🧹 تصفير سكور الجميع</button>
+                            <button type="button" id="deleteAllAccountsBtn" class="kid-btn bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-xl text-xs font-black">🗑️ حذف جميع الحسابات</button>
+                        </div>
+                    </div>
+                    <div>
+                        <input type="search" id="adminPlayerSearchInput" placeholder="🔍 ابحث عن حساب بالاسم أو البريد أو الموبايل..." autocomplete="off"
+                            class="w-full bg-white border-2 border-amber-300 focus:border-indigo-900 focus:outline-none rounded-2xl py-2 px-4 text-xs sm:text-sm font-bold text-indigo-950" />
                     </div>
                     <div id="adminPlayersList" class="space-y-2.5"></div>
                 </div>
@@ -1742,26 +1820,30 @@
                     <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <button data-studio-tab="letters" class="studio-tab-btn bg-indigo-900 text-amber-300 border-2 border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black">الحروف (22)</button>
-                            <button data-studio-tab="words" class="studio-tab-btn bg-white text-indigo-950 border-2 border-amber-300 px-3 py-1.5 rounded-xl text-xs font-extrabold">الكلمات المصورة</button>
+                            <button data-studio-tab="words" class="studio-tab-btn bg-white text-indigo-950 border-2 border-amber-300 px-3 py-1.5 rounded-xl text-xs font-extrabold">الكلمات المصورة (<span id="studioWordsTotal">120</span>)</button>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button id="exportAudioPackBtn" class="kid-btn bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-black">📦 تصدير الأصوات</button>
+                            <button id="exportAudioPackBtn" class="kid-btn bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-800 px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1"><span>📦</span><span>تصدير حزمة الأصوات</span></button>
+                            <label class="kid-btn bg-blue-800 hover:bg-blue-900 text-white border border-blue-950 px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1 cursor-pointer">
+                                <span>📂</span><span>استيراد حزمة</span>
+                                <input type="file" id="importAudioPackInput" accept=".json" class="hidden" />
+                            </label>
                         </div>
                     </div>
-                    <div id="studioItemsList" class="space-y-2.5 max-h-[52vh] overflow-y-auto pr-1"></div>
+                    <div id="studioItemsList" class="space-y-2.5 max-h-[52vh] overflow-y-auto modal-scroll pr-1"></div>
                 </div>
 
-                <!-- إعدادات النقاط -->
+                <!-- إعدادات النقاط والرمز والنظام الهرمي -->
                 <div id="admin-tab-settings" class="admin-tab-content hidden space-y-4">
                     <div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-4">
-                        <h4 class="text-sm sm:text-base font-black text-indigo-950">⚖️ التحكم في نظام توزيع النقاط:</h4>
+                        <h4 class="text-sm sm:text-base font-black text-indigo-950">⚖️ التحكم في نظام توزيع النقاط (Scoring System):</h4>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200">
-                                <label class="text-xs font-extrabold text-slate-700 block mb-1">نقاط رسم الحرف:</label>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">نقاط رسم الحرف لأول مرة:</label>
                                 <input type="number" id="ruleDrawPoints" min="1" max="50" value="2" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-center font-black text-indigo-950" />
                             </div>
                             <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200">
-                                <label class="text-xs font-extrabold text-slate-700 block mb-1">نقاط الألعاب:</label>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">نقاط الألعاب التفاعلية:</label>
                                 <input type="number" id="ruleGamePoints" min="1" max="50" value="1" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-center font-black text-indigo-950" />
                             </div>
                             <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200">
@@ -1769,64 +1851,152 @@
                                 <input type="number" id="ruleGrammarPoints" min="1" max="50" value="1" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-center font-black text-indigo-950" />
                             </div>
                         </div>
-                        <button id="saveAdminSettingsBtn" class="kid-btn bg-indigo-900 hover:bg-indigo-800 text-amber-300 border-2 border-amber-400 rounded-2xl py-2.5 px-6 text-xs sm:text-sm font-black">💾 حفظ الإعدادات</button>
+                        <div class="pt-3 border-t border-amber-200 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                            <div>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">بريد Gmail للمشرف الرئيسي:</label>
+                                <input type="email" id="superAdminEmailInput" dir="ltr" value="pola.elmukhtar.3011@gmail.com" readonly class="w-full bg-slate-100 border-2 border-indigo-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-black text-indigo-950 cursor-default" />
+                            </div>
+                            <div>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">رقم موبايل احتياطي للمشرف الرئيسي:</label>
+                                <input type="tel" id="superAdminPhoneInput" dir="ltr" placeholder="01012345678" class="w-full bg-white border-2 border-indigo-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-black text-indigo-950" />
+                            </div>
+                            <div>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">كلمة مرور احتياطية للمشرف الرئيسي:</label>
+                                <input type="password" id="newAdminPinInput" maxlength="32" autocomplete="new-password" placeholder="كلمة مرور قوية (أرقام + حروف)" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-black text-indigo-950" />
+                            </div>
+                            <div class="sm:col-span-3">
+                                <button id="saveAdminSettingsBtn" class="kid-btn w-full sm:w-auto bg-indigo-900 hover:bg-indigo-800 text-amber-300 border-2 border-amber-400 rounded-2xl py-2.5 px-6 text-xs sm:text-sm font-black">💾 حفظ إعدادات السكور وحساب المشرف الرئيسي والمزامنة</button>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- النظام الهرمي: إدارة المشرفين المساعدين (بالجيميل فقط) -->
+                    <!-- النظام الهرمي: إدارة المشرفين المساعدين -->
                     <div class="bg-indigo-50/70 border-2 border-indigo-300 rounded-3xl p-4 space-y-3">
                         <div>
-                            <h4 class="text-sm sm:text-base font-black text-indigo-950 flex items-center gap-1.5">
-                                <span>🏛️</span>
-                                <span>إدارة المشرفين المساعدين (الدخول بحساب Google فقط)</span>
-                            </h4>
-                            <p class="text-xs font-bold text-slate-600 mt-0.5">
-                                أضف بريد Gmail الخاص بكل مشرف مساعد وحدد صلاحياته، ولن يتمكن من الدخول إلا بحساب Google الخاص به.
-                            </p>
+                            <h4 class="text-sm sm:text-base font-black text-indigo-950 flex items-center gap-1.5"><span>🏛️</span><span>النظام الهرمي: إدارة المشرفين المساعدين (الخدام)</span></h4>
+                            <p class="text-xs font-bold text-slate-600 mt-0.5">يمكنك إضافة مشرفين أقل منك في الصلاحيات ببريد Gmail أو كلمة مرور مستقلة لكل مشرف.</p>
                         </div>
 
                         <div class="bg-white border border-indigo-200 rounded-2xl p-3.5 space-y-3">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                                 <div>
                                     <label class="text-xs font-extrabold text-slate-700 block mb-1">اسم المشرف المساعد:</label>
                                     <input type="text" id="subAdminNameInput" maxlength="32" placeholder="مثال: خادم مينا" class="w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
                                 </div>
                                 <div>
-                                    <label class="text-xs font-extrabold text-slate-700 block mb-1">بريد Google (Gmail) المصرح له:</label>
+                                    <label class="text-xs font-extrabold text-slate-700 block mb-1">بريد Gmail (للدخول بجوجل):</label>
                                     <input type="email" id="subAdminEmailInput" dir="ltr" placeholder="servant@gmail.com" class="w-full bg-amber-50/40 border-2 border-indigo-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
+                                </div>
+                                <div>
+                                    <label class="text-xs font-extrabold text-slate-700 block mb-1">رقم موبايل احتياطي (اختياري):</label>
+                                    <input type="tel" id="subAdminPhoneInput" dir="ltr" placeholder="01012345678" class="w-full bg-amber-50/40 border-2 border-indigo-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
+                                </div>
+                                <div>
+                                    <label class="text-xs font-extrabold text-slate-700 block mb-1">كلمة مرور احتياطية:</label>
+                                    <input type="password" id="subAdminPassInput" maxlength="32" autocomplete="new-password" placeholder="٦ خانات على الأقل" class="w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
                                 </div>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-3 pt-1">
                                 <span class="text-xs font-black text-indigo-950">الصلاحيات الممنوحة:</span>
-                                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 cursor-pointer">
-                                    <input type="checkbox" id="subPermQuestions" checked />
-                                    <span>📝 إضافة وإدارة الأسئلة</span>
-                                </label>
-                                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 cursor-pointer">
-                                    <input type="checkbox" id="subPermScoring" />
-                                    <span>👥 تعديل سكور الطلاب</span>
-                                </label>
-                                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 cursor-pointer">
-                                    <input type="checkbox" id="subPermStudio" />
-                                    <span>🎙️ استوديو الصوت</span>
-                                </label>
+                                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 cursor-pointer"><input type="checkbox" id="subPermQuestions" checked /><span>📝 إضافة وإدارة الأسئلة</span></label>
+                                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 cursor-pointer"><input type="checkbox" id="subPermScoring" /><span>👥 تعديل سكور الطلاب</span></label>
+                                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 cursor-pointer"><input type="checkbox" id="subPermStudio" /><span>🎙️ استوديو الصوت</span></label>
                             </div>
 
-                            <button type="button" id="addSubAdminBtn" class="kid-btn bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-800 rounded-xl px-4 py-2 text-xs sm:text-sm font-black">
-                                ➕ إضافة مشرف مساعد
-                            </button>
+                            <button type="button" id="addSubAdminBtn" class="kid-btn bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-800 rounded-xl px-4 py-2 text-xs sm:text-sm font-black">➕ إضافة مشرف مساعد</button>
                         </div>
 
                         <div id="subAdminsListContainer" class="space-y-2"></div>
                     </div>
                 </div>
 
-                <div id="admin-tab-customization" class="admin-tab-content hidden space-y-4">
-<div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-3">
-                        <div>
-                            <h4 class="text-sm sm:text-base font-black text-indigo-950">🌟 إدارة بطاقات الشكر والتقدير</h4>
-                            <p class="text-xs font-bold text-slate-600 mt-1">أضف الشكر والتقدير الخاص بمشروع السرياني. اختر صورة وشكل البطاقة، ويمكنك تعديلها أو ترتيبها لاحقًا.</p>
+                <!-- التبويب 5: المطور والشكر -->
+                <div id="admin-tab-customization" class="admin-tab-content hidden space-y-5">
+                    <div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-3">
+                        <h4 class="text-sm sm:text-base font-black text-indigo-950 flex items-center gap-1.5"><span>👑</span><span>بيانات المطور وهوية الموقع («عن المطور»)</span></h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">اسم المطور:</label>
+                                <input id="syriacDevNameInput" maxlength="50" class="w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" />
+                            </div>
+                            <div>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">المسمى أو الخدمة:</label>
+                                <input id="syriacDevRoleInput" maxlength="80" class="w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" />
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">النبذة التعريفية:</label>
+                                <textarea id="syriacDevBioInput" rows="3" maxlength="700" class="w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl p-3 text-sm font-bold text-indigo-950 leading-relaxed"></textarea>
+                            </div>
+                            <div class="sm:col-span-2 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-black text-indigo-950">🔗 روابط التواصل والموقع</span><button type="button" id="addDevSocialLinkBtn" class="kid-btn bg-indigo-900 text-amber-300 px-3 py-1.5 rounded-xl text-xs font-black">➕ إضافة رابط</button></div>
+                                <p class="text-[11px] font-bold text-slate-600">أضف روابطك لتظهر كأيقونات قابلة للضغط أسفل بيانات المطور.</p>
+                                <div id="adminDevSocialLinksList" class="space-y-2"></div>
+                            </div>
+                            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-amber-50/60 border border-amber-200 rounded-2xl p-3">
+                                <img id="syriacDevPhotoPreview" alt="معاينة صورة المطور" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-indigo-950" />
+                                <div class="flex-1 min-w-0">
+                                    <span class="text-xs font-black text-indigo-950 block mb-1">صورة المطور:</span>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <label class="kid-btn bg-indigo-900 text-amber-300 border border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">📷 رفع صورة من جهازك<input type="file" id="syriacDevPhotoInput" accept="image/*" class="hidden" /></label>
+                                        <button type="button" id="syriacDevPhotoRemoveBtn" class="hidden kid-btn bg-rose-100 text-rose-800 border border-rose-300 px-3 py-1.5 rounded-xl text-xs font-black">🗑️ إزالة الصورة</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3">
+                                <img id="syriacLogoPreview" alt="معاينة الشعار" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-amber-400" />
+                                <div class="flex-1 min-w-0">
+                                    <span class="text-xs font-black text-indigo-950 block mb-1">شعار (لوجو) الموقع في الشريط العلوي:</span>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <label class="kid-btn bg-amber-400 text-indigo-950 border border-indigo-950 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">🖼️ رفع لوجو الموقع<input type="file" id="syriacLogoInput" accept="image/*" class="hidden" /></label>
+                                        <button type="button" id="syriacLogoRemoveBtn" class="hidden kid-btn bg-rose-100 text-rose-800 border border-rose-300 px-3 py-1.5 rounded-xl text-xs font-black">🗑️ استعادة الشعار الافتراضي</button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+                    </div>
+
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 space-y-3">
+                        <h4 class="text-sm sm:text-base font-black text-indigo-950 flex items-center gap-1.5"><span>✒️</span><span>الإمضاء الرقمية على شهادة التقدير (PNG)</span></h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="bg-white border-2 border-amber-300 rounded-2xl p-3 flex items-center gap-2 cursor-pointer text-xs font-black text-indigo-950"><input type="radio" name="syriacSigMode" id="syriacSigDefault" value="default" checked /> الإمضاء السرياني الافتراضي</label>
+                            <label class="bg-white border-2 border-amber-300 rounded-2xl p-3 flex items-center gap-2 cursor-pointer text-xs font-black text-indigo-950"><input type="radio" name="syriacSigMode" id="syriacSigCustom" value="custom" /> استخدام صورة إمضاء مخصصة مرفوعة</label>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3 bg-white border border-amber-200 rounded-2xl p-3">
+                            <img id="syriacSigPreview" alt="معاينة الإمضاء" class="hidden max-h-20 rounded-xl border border-slate-200 object-contain p-1 bg-white" />
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label class="kid-btn bg-indigo-900 text-amber-300 border border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">✒️ رفع صورة إمضاء مخصصة (PNG)<input type="file" id="syriacSigInput" accept="image/*" class="hidden" /></label>
+                                <button type="button" id="syriacSigRemoveBtn" class="hidden kid-btn bg-rose-100 text-rose-800 border border-rose-300 px-3 py-1.5 rounded-xl text-xs font-black">🗑️ حذف الإمضاء المخصصة</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50/70 border-2 border-emerald-300 rounded-3xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-sm sm:text-base font-black text-indigo-950 flex items-center gap-1.5"><span>📱</span><span>إعلان تحميل تطبيق الأندرويد (APK)</span></h4>
+                            <label class="flex items-center gap-1.5 text-xs font-black text-emerald-900 bg-white px-3 py-1.5 rounded-xl border border-emerald-300 cursor-pointer"><input type="checkbox" id="syriacApkEnabledInput" /><span>إظهار الإعلان في الموقع</span></label>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="sm:col-span-2">
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">رابط تحميل ملف الـ APK (Google Drive أو رابط مباشر):</label>
+                                <input type="url" id="syriacApkUrlInput" dir="ltr" placeholder="https://drive.google.com/..." class="w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" />
+                            </div>
+                            <div>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">عنوان الإعلان:</label>
+                                <input id="syriacApkTitleInput" maxlength="70" class="w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" />
+                            </div>
+                            <div>
+                                <label class="text-xs font-extrabold text-slate-700 block mb-1">النص التوضيحي:</label>
+                                <input id="syriacApkSubtitleInput" maxlength="100" class="w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="saveSyriacCustomizationBtn" class="kid-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-800 rounded-2xl py-3 font-black text-sm shadow-md">💾 حفظ بيانات المطور والإمضاء وإعدادات التطبيق</button>
+
+                    <div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-3">
+                        <h4 class="text-sm sm:text-base font-black text-indigo-950 flex items-center gap-1.5"><span>🌟</span><span>إدارة بطاقات الشكر والتقدير</span></h4>
+                        <p class="text-xs font-bold text-slate-600">أضف الشكر والتقدير الخاص بمشروع السرياني. اختر صورة وشكل البطاقة، ويمكنك تعديلها أو ترتيبها لاحقًا.</p>
                         <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                 <input type="text" id="syriacThanksNameInput" maxlength="80" placeholder="الاسم أو الجهة" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950" />
@@ -1859,26 +2029,21 @@
                         </div>
                     </div>
 
-                    <div class="bg-white border-2 border-amber-300 rounded-3xl p-4 space-y-3">
-                        <h4 class="text-sm sm:text-base font-black text-indigo-950">👑 بيانات المطور وهوية الموقع</h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <label class="text-xs font-extrabold text-slate-700">اسم المطور<input id="syriacDevNameInput" maxlength="50" class="mt-1 w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" /></label>
-                            <label class="text-xs font-extrabold text-slate-700">المسمى أو الخدمة<input id="syriacDevRoleInput" maxlength="80" class="mt-1 w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" /></label>
-                            <label class="sm:col-span-2 text-xs font-extrabold text-slate-700">النبذة التعريفية<textarea id="syriacDevBioInput" rows="3" maxlength="700" class="mt-1 w-full bg-amber-50/40 border-2 border-amber-300 rounded-xl p-3 text-sm font-bold text-indigo-950"></textarea></label>
-                            <div class="sm:col-span-2 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-black text-indigo-950">🔗 روابط التواصل والموقع</span><button type="button" id="addDevSocialLinkBtn" class="kid-btn bg-indigo-900 text-amber-300 px-3 py-1.5 rounded-xl text-xs font-black">➕ إضافة رابط</button></div><p class="text-[11px] font-bold text-slate-600">أضف روابطك لتظهر كأيقونات قابلة للضغط أسفل بيانات المطور.</p><div id="adminDevSocialLinksList" class="space-y-2"></div></div>
-                            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-amber-50/60 border border-amber-200 rounded-2xl p-3"><img id="syriacDevPhotoPreview" alt="معاينة صورة المطور" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-indigo-950" /><label class="kid-btn bg-indigo-900 text-amber-300 border border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">📷 رفع صورة المطور<input type="file" id="syriacDevPhotoInput" accept="image/*" class="hidden" /></label><button type="button" id="syriacDevPhotoRemoveBtn" class="hidden text-xs font-black text-rose-700">إزالة الصورة</button></div>
-                            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3"><img id="syriacLogoPreview" alt="معاينة الشعار" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-amber-400" /><label class="kid-btn bg-amber-400 text-indigo-950 border border-indigo-950 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">🖼️ رفع شعار الموقع<input type="file" id="syriacLogoInput" accept="image/*" class="hidden" /></label><button type="button" id="syriacLogoRemoveBtn" class="hidden text-xs font-black text-rose-700">استعادة الشعار الافتراضي</button></div>
+                    <div class="bg-indigo-950 text-white border-2 border-amber-400 rounded-3xl p-4 space-y-3">
+                        <h4 class="text-sm sm:text-base font-black text-amber-300 flex items-center gap-1.5"><span>💾</span><span>نسخة احتياطية كاملة للموقع (تصدير واستيراد بضغطة زر)</span></h4>
+                        <p class="text-xs font-bold text-blue-200">تشمل بيانات المطور وبطاقات الشكر والصور والإمضاء والأسئلة وحسابات الطلاب ونقاطهم والتسجيلات الصوتية.</p>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" id="exportSyriacBackupBtn" class="kid-btn bg-emerald-600 hover:bg-emerald-500 text-white border border-white px-4 py-2 rounded-xl text-xs sm:text-sm font-black">📦 تصدير نسخة احتياطية كاملة</button>
+                            <label class="kid-btn bg-amber-400 hover:bg-amber-300 text-indigo-950 border border-white px-4 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer">📂 استيراد نسخة احتياطية<input type="file" id="importSyriacBackupInput" accept=".json,application/json" class="hidden" /></label>
                         </div>
                     </div>
-                    <div class="bg-emerald-50/70 border-2 border-emerald-300 rounded-3xl p-4 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2"><h4 class="text-sm sm:text-base font-black text-indigo-950">📱 رابط وإعلان تطبيق السرياني</h4><label class="flex items-center gap-1.5 text-xs font-black text-emerald-900 bg-white px-3 py-1.5 rounded-xl border border-emerald-300"><input type="checkbox" id="syriacApkEnabledInput" /> إظهار الإعلان</label></div>
-                        <label class="text-xs font-extrabold text-slate-700 block">رابط التطبيق<input type="url" id="syriacApkUrlInput" dir="ltr" placeholder="https://..." class="mt-1 w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" /></label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="text-xs font-extrabold text-slate-700">عنوان الإعلان<input id="syriacApkTitleInput" maxlength="70" class="mt-1 w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold" /></label><label class="text-xs font-extrabold text-slate-700">النص التوضيحي<input id="syriacApkSubtitleInput" maxlength="100" class="mt-1 w-full bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold" /></label></div>
-                    </div>
-                    <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 space-y-3"><h4 class="text-sm sm:text-base font-black text-indigo-950">✒️ الإمضاء على شهادة التقدير</h4><label class="flex items-center gap-2 bg-white border border-amber-200 rounded-xl p-3 text-xs font-bold"><input type="radio" name="syriacSigMode" id="syriacSigDefault" value="default" checked /> الإمضاء السرياني الافتراضي</label><div class="flex flex-wrap items-center gap-3 bg-white border border-amber-200 rounded-2xl p-3"><img id="syriacSigPreview" alt="معاينة الإمضاء" class="hidden max-h-16 object-contain" /><label class="kid-btn bg-indigo-900 text-amber-300 border border-amber-400 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">✒️ رفع صورة إمضاء<input type="file" id="syriacSigInput" accept="image/*" class="hidden" /></label><label class="flex items-center gap-2 text-xs font-bold"><input type="radio" name="syriacSigMode" id="syriacSigCustom" value="custom" /> استخدام الإمضاء المرفوعة</label><button type="button" id="syriacSigRemoveBtn" class="hidden text-xs font-black text-rose-700">حذف الصورة</button></div></div>
-                    <div class="bg-indigo-50 border-2 border-indigo-200 rounded-3xl p-4 space-y-3"><h4 class="text-sm sm:text-base font-black text-indigo-950">📦 النسخ الاحتياطي للسرياني</h4><p class="text-xs font-bold text-slate-600">يشمل بيانات الموقع والطلاب والأسئلة وبطاقات الشكر والتسجيلات الصوتية.</p><div class="flex flex-wrap gap-2"><button type="button" id="exportSyriacBackupBtn" class="kid-btn bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-black">⬇️ تصدير نسخة احتياطية</button><label class="kid-btn bg-indigo-900 text-amber-300 px-4 py-2 rounded-xl text-xs font-black cursor-pointer">⬆️ استيراد نسخة احتياطية<input type="file" id="importSyriacBackupInput" accept=".json,application/json" class="hidden" /></label></div></div>
-                    <button type="button" id="saveSyriacCustomizationBtn" class="kid-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-800 rounded-2xl py-3 font-black text-sm">💾 حفظ إعدادات الموقع</button>
                 </div>
+            </div>
+
+            <!-- تذييل لوحة المشرف -->
+            <div class="bg-indigo-50 border-t-2 border-amber-200 px-4 py-2.5 flex items-center justify-between text-xs font-bold text-indigo-950 shrink-0">
+                <span>🛡️ وضع المشرف مُفعّل — جميع التعديلات تُحفظ تلقائياً.</span>
+                <span id="studioProgressText" class="font-black text-emerald-700">المسجل صوتياً: 0</span>
             </div>
         </div>
     </div>
@@ -1978,17 +2143,33 @@
                 fbReady = true;
 
                 try {
+                    const redir = await fbMods.getRedirectResult(fbAuth);
+                    if (redir && redir.user && !redir.user.isAnonymous) {
+                        await handleAdminGoogleUser(redir.user, false);
+                    }
+                } catch (e) {}
+
+                try {
                     if (!fbAuth.currentUser) await fbMods.signInAnonymously(fbAuth).catch(() => {});
                 } catch (e) {}
 
                 fbMods.onSnapshot(fbMods.collection(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_players'), (snap) => {
+                    playersLoaded = true;
+                    snap.docChanges().forEach(change => {
+                        if (change.type === 'removed') {
+                            const remId = change.doc.id;
+                            playersDirectory.delete(remId);
+                            if (currentStudentId === remId) logoutStudent();
+                        }
+                    });
                     snap.forEach(docSnap => {
                         const d = docSnap.data();
                         if (d && d.id) playersDirectory.set(d.id, d);
                     });
                     renderLeaderboard();
                     renderAdminPlayersList();
-                }, () => {});
+                    renderExistingAccountChips();
+                }, () => { playersLoaded = true; });
 
                 fbMods.onSnapshot(fbMods.collection(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_weekly_questions'), (snap) => {
                     if (!snap.empty) {
@@ -2001,13 +2182,19 @@
                 }, () => {});
 
                 fbMods.onSnapshot(fbMods.doc(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_settings', 'global'), (docSnap) => {
+                    adminSettingsLoaded = true;
                     if (docSnap.exists()) {
                         const s = docSnap.data();
                         if (s.adminPinHash) adminPinHash = s.adminPinHash;
+                        else if (s.adminPin) adminLegacyPin = String(s.adminPin);
+                        superAdminEmail = OWNER_SUPER_ADMIN_EMAIL;
+                        if (typeof s.superAdminPhone === 'string') superAdminPhone = s.superAdminPhone;
                         if (s.drawPoints) scoringRules.drawPoints = Number(s.drawPoints);
                         if (s.gamePoints) scoringRules.gamePoints = Number(s.gamePoints);
                         if (s.grammarPoints) scoringRules.grammarPoints = Number(s.grammarPoints);
-                        if (Array.isArray(s.subAdmins)) { subAdminsList = s.subAdmins; try { localStorage.setItem(SUBADMINS_STORAGE_KEY, JSON.stringify(subAdminsList)); } catch (e) {} if (isAdminAuthenticated && adminRole === 'super') renderSubAdminsList(); }
+                        if (Array.isArray(s.subAdmins)) { subAdminsList = s.subAdmins; saveSubAdminsLocal(); if (isAdminAuthenticated && adminRole === 'super') renderSubAdminsList(); }
+                        saveAdminSettingsCacheLocal();
+                        syncAdminSettingsInputs();
                         if (s.siteCustomization && typeof s.siteCustomization === 'object') {
                             Object.assign(syriacSiteCustomization, s.siteCustomization);
                             persistSyriacSiteCustomizationLocal();
@@ -2021,7 +2208,7 @@
                             if (isAdminAuthenticated && adminRole === 'super') renderSyriacThanksAdminList();
                         }
                     }
-                }, () => {});
+                }, () => { adminSettingsLoaded = true; });
             } catch (e) {
                 fbReady = false;
             }
@@ -2458,7 +2645,9 @@
         function updateRecordedBadges() {
             const count = customAudioMap.size;
             const badge = document.getElementById('recordedCountBadge');
+            const prog = document.getElementById('studioProgressText');
             if (badge) badge.textContent = count;
+            if (prog) prog.textContent = `المسجل صوتياً: ${count}`;
             const tag = document.getElementById('customVoiceTag');
             if (tag) tag.classList.toggle('hidden', !customAudioMap.has(`letter_${currentLetterIndex}`));
         }
@@ -4717,56 +4906,350 @@
             return Boolean(currentAdminProfile && currentAdminProfile.perms && currentAdminProfile.perms[perm]);
         }
 
-        // لوحة المشرف (الدخول بحساب Google فقط)
+        // لوحة المشرفين الشاملة (منسوخة من النسخة القبطية الموثوقة + مكيّفة بالكامل لمدرسة السرياني)
+        const ADMIN_LOCKOUT_KEY = 'syriac_admin_lockout_v9';
+        const ADMIN_SETTINGS_CACHE_KEY = 'syriac_admin_settings_cache_v2';
+        const ADMIN_SESSION_KEY = 'syriac_admin_session_v1';
+        let superAdminEmail = OWNER_SUPER_ADMIN_EMAIL;
+        let superAdminPhone = '';
+        let adminLegacyPin = null;
+        let playersLoaded = false;
+        let adminSettingsLoaded = false;
+        let adminMode = 'login';
+        let adminLoginRoleChoice = 'super';
+        let adminLegacyVerified = false;
+        let adminIdleTimer = null;
+        const WEAK_ADMIN_PINS = ['123456', '1234567', '12345678', '654321', '123123', 'password', 'qwerty', 'admin123', '000000'];
+
+        function normalizePhoneDigits(raw) {
+            const digits = String(raw || '').replace(/\D/g, '');
+            if (!digits) return '';
+            return digits.startsWith('20') && digits.length === 12 ? '0' + digits.slice(2) : digits;
+        }
+        function saveAdminSettingsCacheLocal() {
+            try {
+                localStorage.setItem(ADMIN_SETTINGS_CACHE_KEY, JSON.stringify({
+                    adminPinHash,
+                    superAdminEmail,
+                    superAdminPhone,
+                    scoringRules,
+                    subAdminsList
+                }));
+            } catch (e) {}
+        }
+        function restoreAdminSettingsCacheLocal() {
+            try {
+                const raw = localStorage.getItem(ADMIN_SETTINGS_CACHE_KEY);
+                if (!raw) return;
+                const s = JSON.parse(raw);
+                if (s.adminPinHash && !adminPinHash) adminPinHash = s.adminPinHash;
+                if (s.superAdminPhone && !superAdminPhone) superAdminPhone = s.superAdminPhone;
+                if (s.scoringRules) Object.assign(scoringRules, s.scoringRules);
+                if (Array.isArray(s.subAdminsList) && subAdminsList.length === 0) subAdminsList = s.subAdminsList;
+            } catch (e) {}
+        }
+        function isStrongAdminPin(p) {
+            return p.length >= 6 && !WEAK_ADMIN_PINS.includes(p.toLowerCase()) && !/^(.)\1+$/.test(p);
+        }
+        async function hashSecretStrong(secret, salt) {
+            try {
+                if (window.crypto && crypto.subtle) {
+                    const keyMat = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(secret)), { name: 'PBKDF2' }, false, ['deriveBits']);
+                    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(`${SYRIAC_APP_ID}|v9|${salt}`), iterations: 15000, hash: 'SHA-256' }, keyMat, 256);
+                    return 'pbkdf2:' + Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (e) {}
+            return hashSecret(secret, salt);
+        }
+        async function verifySecretAgainstHash(secret, salt, storedHash) {
+            if (!storedHash) return false;
+            if (storedHash.startsWith('pbkdf2:')) return (await hashSecretStrong(secret, salt)) === storedHash;
+            return (await hashSecret(secret, salt)) === storedHash;
+        }
+        function getPersistentAdminLockout() {
+            try { const raw = localStorage.getItem(ADMIN_LOCKOUT_KEY); return raw ? JSON.parse(raw) : { count: 0, until: 0 }; } catch (e) { return { count: 0, until: 0 }; }
+        }
+        function getAdminLockRemainingSec() {
+            const st = getPersistentAdminLockout();
+            return st.until > Date.now() ? Math.ceil((st.until - Date.now()) / 1000) : 0;
+        }
+        function registerAdminFailPersistent() {
+            const st = getPersistentAdminLockout();
+            st.count = (st.count || 0) + 1;
+            if (st.count >= 5) { st.until = Date.now() + 5 * 60 * 1000; st.count = 0; }
+            else if (st.count >= 3) { st.until = Date.now() + 60 * 1000; }
+            try { localStorage.setItem(ADMIN_LOCKOUT_KEY, JSON.stringify(st)); } catch (e) {}
+        }
+        function clearAdminFailPersistent() {
+            try { localStorage.removeItem(ADMIN_LOCKOUT_KEY); } catch (e) {}
+        }
+        function saveAdminSession() {
+            try { sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ isAdminAuthenticated, adminRole, currentAdminProfile })); } catch (e) {}
+        }
+        function restoreAdminSession() {
+            try {
+                const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+                if (!raw) return;
+                const s = JSON.parse(raw);
+                if (s && s.isAdminAuthenticated && (s.adminRole === 'super' || s.adminRole === 'sub')) {
+                    isAdminAuthenticated = true;
+                    adminRole = s.adminRole;
+                    currentAdminProfile = s.currentAdminProfile || { name: 'المشرف' };
+                }
+            } catch (e) {}
+        }
+        function lockAdmin() {
+            isAdminAuthenticated = false;
+            adminRole = null;
+            currentAdminProfile = null;
+            try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+            clearTimeout(adminIdleTimer);
+            hideModalEl('adminDashboardModal');
+        }
+        function touchAdminIdle() {
+            clearTimeout(adminIdleTimer);
+            adminIdleTimer = setTimeout(() => { lockAdmin(); showToast('🔒', 'تم قفل لوحة المشرف تلقائياً لانتهاء المهلة'); }, 10 * 60 * 1000);
+        }
+        document.getElementById('adminDashboardModal')?.addEventListener('pointerdown', () => { if (isAdminAuthenticated) touchAdminIdle(); });
+
+        function setAdminLoginRole(role) {
+            adminLoginRoleChoice = role;
+            const superBtn = document.getElementById('roleSelectSuperBtn');
+            const subBtn = document.getElementById('roleSelectSubBtn');
+            const subUserInp = document.getElementById('adminSubUsernameInput');
+            if (!superBtn || !subBtn || !subUserInp) return;
+            if (role === 'super') {
+                superBtn.className = 'bg-indigo-900 text-amber-300 rounded-xl py-1.5 text-xs font-black transition-all';
+                subBtn.className = 'text-indigo-950 hover:bg-amber-100 rounded-xl py-1.5 text-xs font-extrabold transition-all';
+                subUserInp.classList.remove('hidden');
+                subUserInp.placeholder = 'رقم الموبايل الاحتياطي أو البريد (اختياري)';
+            } else {
+                subBtn.className = 'bg-indigo-900 text-amber-300 rounded-xl py-1.5 text-xs font-black transition-all';
+                superBtn.className = 'text-indigo-950 hover:bg-amber-100 rounded-xl py-1.5 text-xs font-extrabold transition-all';
+                subUserInp.classList.remove('hidden');
+                subUserInp.placeholder = 'اسم المشرف المساعد أو بريده أو موبايله';
+                subUserInp.focus();
+            }
+        }
+        document.getElementById('roleSelectSuperBtn')?.addEventListener('click', () => { setAdminLoginRole('super'); playChime('tap'); });
+        document.getElementById('roleSelectSubBtn')?.addEventListener('click', () => { setAdminLoginRole('sub'); playChime('tap'); });
+
+        async function handleAdminGoogleUser(user, showDeniedToast = true) {
+            const email = (user && user.email && user.emailVerified !== false ? user.email.trim().toLowerCase() : '');
+            if (!email) {
+                if (showDeniedToast) { playChime('error'); showToast('❌', 'تعذر قراءة بريد Gmail من الحساب'); }
+                return false;
+            }
+            if (email === OWNER_SUPER_ADMIN_EMAIL) {
+                clearAdminFailPersistent();
+                isAdminAuthenticated = true;
+                adminRole = 'super';
+                currentAdminProfile = { name: user.displayName || 'المشرف الرئيسي', email, phone: superAdminPhone };
+                saveAdminSettingsCacheLocal();
+                closeAdminGate();
+                playChime('win');
+                showToast('👑', `أهلاً بك يا مشرفنا الرئيسي (${email})`);
+                openAdminDashboard();
+                return true;
+            }
+            const matchedSub = subAdminsList.find(sa => sa.active !== false && sa.email && sa.email.trim().toLowerCase() === email);
+            if (matchedSub) {
+                clearAdminFailPersistent();
+                isAdminAuthenticated = true;
+                adminRole = 'sub';
+                currentAdminProfile = matchedSub;
+                saveAdminSettingsCacheLocal();
+                closeAdminGate();
+                playChime('win');
+                showToast('🛡️', `أهلاً بك يا ${matchedSub.name} (مشرف مساعد)`);
+                openAdminDashboard();
+                return true;
+            }
+            if (showDeniedToast) {
+                registerAdminFailPersistent();
+                playChime('error');
+                showToast('⛔', `البريد (${email}) غير مصرح له بدخول لوحة المشرفين!`);
+            }
+            return false;
+        }
+
+        function configureAdminGate(msg) {
+            const needSetup = (!adminPinHash && !adminLegacyPin) || adminLegacyVerified;
+            adminMode = needSetup ? 'setup' : 'login';
+            const setup = adminMode === 'setup';
+            document.getElementById('adminRoleSwitchBox')?.classList.toggle('hidden', setup);
+            if (setup) setAdminLoginRole('super');
+            document.getElementById('adminGateTitle').textContent = setup ? 'إنشاء كلمة مرور المشرف الرئيسي' : 'دخول لوحة المشرفين';
+            document.getElementById('adminGateHint').textContent = setup
+                ? (msg || 'أنشئ كلمة مرور قوية للمشرف الرئيسي (٦+ خانات، يُفضّل ٨ خانات بأرقام وحروف).')
+                : 'اختر رتبتك وأدخل كلمة المرور للدخول الآمن.';
+            document.getElementById('adminPinConfirmInput')?.classList.toggle('hidden', !setup);
+            document.getElementById('verifyAdminPinBtn').textContent = setup ? '💾 حفظ كلمة المرور وفتح اللوحة' : '🔓 دخول آمن';
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('adminPinInput').type = 'password';
+            if (document.getElementById('adminPinConfirmInput')) document.getElementById('adminPinConfirmInput').value = '';
+
+            const rem = getAdminLockRemainingSec();
+            const warn = document.getElementById('adminLockoutWarning');
+            if (warn) {
+                if (rem > 0) { warn.textContent = `🔒 تم قفل المحاولات مؤقتاً للأمان. انتظر ${rem} ثانية.`; warn.classList.remove('hidden'); }
+                else warn.classList.add('hidden');
+            }
+        }
+        function closeAdminGate() {
+            adminLegacyVerified = false;
+            hideModalEl('adminLoginModal');
+        }
+        async function persistAdminPin() {
+            saveAdminSettingsCacheLocal();
+            if (fbReady && fbDb && fbMods && fbAuth?.currentUser) {
+                try {
+                    await fbMods.setDoc(fbMods.doc(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_settings', 'global'), {
+                        adminPinHash,
+                        adminPin: fbMods.deleteField ? fbMods.deleteField() : null
+                    }, { merge: true });
+                } catch (e) { showToast('⚠️', 'تم الحفظ محلياً، وتعذّر الحفظ على السيرفر'); }
+            }
+        }
+
         document.getElementById('adminPanelBtn').addEventListener('click', () => {
             playChime('tap');
             if (isAdminAuthenticated) { openAdminDashboard(); return; }
+            configureAdminGate();
             showModalEl('adminLoginModal');
         });
-        document.getElementById('closeAdminLoginBtn').addEventListener('click', () => hideModalEl('adminLoginModal'));
+        document.getElementById('closeAdminLoginBtn').addEventListener('click', closeAdminGate);
+        document.getElementById('toggleAdminPinVisBtn')?.addEventListener('click', () => {
+            const inp = document.getElementById('adminPinInput');
+            if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
 
         document.getElementById('adminGoogleSignInBtn')?.addEventListener('click', async () => {
             playChime('tap');
             if (!(await initCloudSync()) || !fbAuth || !fbMods) {
                 playChime('error');
-                showToast('⚠️', 'تعذر الاتصال بخدمة Google، تأكد من الاتصال بالإنترنت');
+                showToast('⚠️', 'تعذر الاتصال بخدمة Google، استخدم كلمة المرور أو رقم الموبايل الاحتياطي بالأسفل');
                 return;
             }
             try {
                 const provider = new fbMods.GoogleAuthProvider();
                 provider.setCustomParameters({ prompt: 'select_account' });
-                const res = await fbMods.signInWithPopup(fbAuth, provider);
-                const email = (res?.user?.email || '').trim().toLowerCase();
-                if (email === OWNER_SUPER_ADMIN_EMAIL) {
-                    isAdminAuthenticated = true;
-                    adminRole = 'super';
-                    currentAdminProfile = { name: res.user.displayName || 'المشرف الرئيسي', email };
-                    hideModalEl('adminLoginModal');
-                    playChime('win');
-                    showToast('👑', `أهلاً بك يا مشرفنا الرئيسي (${email})`);
-                    openAdminDashboard();
-                    return;
+                let res;
+                try {
+                    res = await fbMods.signInWithPopup(fbAuth, provider);
+                } catch (popErr) {
+                    if (popErr && (popErr.code === 'auth/popup-blocked' || popErr.code === 'auth/operation-not-supported-in-this-environment')) {
+                        await fbMods.signInWithRedirect(fbAuth, provider);
+                        return;
+                    }
+                    throw popErr;
                 }
-                const matchedSub = subAdminsList.find(sa => sa.active !== false && sa.email && sa.email.trim().toLowerCase() === email);
-                if (matchedSub) {
-                    isAdminAuthenticated = true;
-                    adminRole = 'sub';
-                    currentAdminProfile = matchedSub;
-                    hideModalEl('adminLoginModal');
-                    playChime('win');
-                    showToast('🛡️', `أهلاً بك يا ${matchedSub.name} (مشرف مساعد)`);
-                    openAdminDashboard();
-                    return;
-                }
-                playChime('error');
-                showToast('⛔', `البريد (${email || 'غير معروف'}) غير مصرح له بدخول لوحة المشرفين!`);
+                await handleAdminGoogleUser(res.user, true);
             } catch (err) {
                 playChime('error');
                 if (err && err.code !== 'auth/popup-closed-by-user') {
-                    showToast('⚠️', 'تأكد من إضافة الدومين في Firebase Authorized domains');
+                    showToast('⚠️', 'تعذر دخول جوجل الآن — تقدر تدخل بكلمة المرور أو رقم الموبايل الاحتياطي');
                 }
             }
         });
+
+        async function verifyAdminCredentials() {
+            const entered = (document.getElementById('adminPinInput')?.value || '').trim();
+            const fail = (msg) => { playChime('error'); showToast('❌', msg); };
+
+            if (adminMode === 'setup') {
+                if (!isStrongAdminPin(entered)) return fail('كلمة المرور ضعيفة: استخدم ٦ أحرف أو أرقام على الأقل وغير شائعة');
+                if (entered !== (document.getElementById('adminPinConfirmInput')?.value || '').trim()) return fail('كلمتا المرور غير متطابقتين');
+                adminPinHash = await hashSecretStrong(entered, 'admin');
+                adminLegacyPin = null;
+                await persistAdminPin();
+                clearAdminFailPersistent();
+                isAdminAuthenticated = true;
+                adminRole = 'super';
+                currentAdminProfile = { name: 'المشرف الرئيسي' };
+                closeAdminGate();
+                playChime('win');
+                openAdminDashboard();
+                return;
+            }
+
+            const wait = getAdminLockRemainingSec();
+            if (wait > 0) {
+                const warn = document.getElementById('adminLockoutWarning');
+                if (warn) { warn.textContent = `🔒 محاولات كثيرة! انتظر ${wait} ثانية.`; warn.classList.remove('hidden'); }
+                return fail(`محاولات كثيرة! انتظر ${wait} ثانية`);
+            }
+
+            const identifierRaw = (document.getElementById('adminSubUsernameInput')?.value || '').trim();
+            const identifierLower = identifierRaw.toLowerCase();
+            const identifierPhone = normalizePhoneDigits(identifierRaw);
+
+            if (adminLoginRoleChoice === 'sub') {
+                if (!identifierRaw || !entered) return fail('اكتب اسم المشرف المساعد (أو بريده/موبايله) وكلمة المرور');
+                const found = subAdminsList.find(sa => {
+                    if (sa.active === false) return false;
+                    const byName = sa.name && sa.name.trim().toLowerCase() === identifierLower;
+                    const byEmail = sa.email && sa.email.trim().toLowerCase() === identifierLower;
+                    const byPhone = identifierPhone && sa.phone && normalizePhoneDigits(sa.phone) === identifierPhone;
+                    return byName || byEmail || byPhone;
+                });
+                if (found && found.passHash && (await verifySecretAgainstHash(entered, 'sub_' + found.id, found.passHash))) {
+                    clearAdminFailPersistent();
+                    isAdminAuthenticated = true;
+                    adminRole = 'sub';
+                    currentAdminProfile = found;
+                    saveAdminSettingsCacheLocal();
+                    closeAdminGate();
+                    playChime('win');
+                    openAdminDashboard();
+                    return;
+                }
+                registerAdminFailPersistent();
+                return fail('بيانات المشرف المساعد غير صحيحة أو الحساب معطّل');
+            }
+
+            if (identifierRaw) {
+                const matchesSuperEmail = identifierLower === OWNER_SUPER_ADMIN_EMAIL;
+                const matchesSuperPhone = identifierPhone && superAdminPhone && identifierPhone === normalizePhoneDigits(superAdminPhone);
+                if (!matchesSuperEmail && !matchesSuperPhone) {
+                    registerAdminFailPersistent();
+                    return fail('البريد أو رقم الموبايل غير مطابق لحساب المشرف الرئيسي');
+                }
+            }
+            if (adminPinHash) {
+                if (await verifySecretAgainstHash(entered, 'admin', adminPinHash)) {
+                    clearAdminFailPersistent();
+                    isAdminAuthenticated = true;
+                    adminRole = 'super';
+                    currentAdminProfile = { name: 'المشرف الرئيسي' };
+                    closeAdminGate();
+                    playChime('win');
+                    openAdminDashboard();
+                    return;
+                }
+            } else if (adminLegacyPin && entered === adminLegacyPin) {
+                if (isStrongAdminPin(entered)) {
+                    adminPinHash = await hashSecretStrong(entered, 'admin');
+                    adminLegacyPin = null;
+                    await persistAdminPin();
+                    clearAdminFailPersistent();
+                    isAdminAuthenticated = true;
+                    adminRole = 'super';
+                    currentAdminProfile = { name: 'المشرف الرئيسي' };
+                    closeAdminGate();
+                    playChime('win');
+                    openAdminDashboard();
+                    return;
+                }
+                adminLegacyVerified = true;
+                configureAdminGate('رمزك الحالي ضعيف. اختر كلمة مرور قوية الآن لحماية حسابك.');
+                return;
+            }
+            registerAdminFailPersistent();
+            fail('كلمة المرور غير صحيحة!');
+        }
+        document.getElementById('verifyAdminPinBtn')?.addEventListener('click', verifyAdminCredentials);
+        document.getElementById('adminPinInput')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') verifyAdminCredentials(); });
 
         function renderSubAdminsList() {
             const box = document.getElementById('subAdminsListContainer');
@@ -4782,7 +5265,7 @@
                 row.className = `bg-white border-2 ${sa.active !== false ? 'border-indigo-200' : 'border-slate-200 opacity-70'} rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2`;
                 row.innerHTML = `
                     <div>
-                        <span class="text-xs sm:text-sm font-black text-indigo-950">${escapeHtml(sa.name)} <span class="text-blue-700 font-bold" dir="ltr">(${escapeHtml(sa.email)})</span></span>
+                        <span class="text-xs sm:text-sm font-black text-indigo-950">${escapeHtml(sa.name)} ${sa.email ? `<span class="text-blue-700 font-bold" dir="ltr">(${escapeHtml(sa.email)})</span>` : ''} ${sa.phone ? `<span class="text-emerald-700 font-bold" dir="ltr">📱 ${escapeHtml(sa.phone)}</span>` : ''}</span>
                         <span class="text-[11px] font-bold text-slate-500 block">${permsText}</span>
                     </div>
                     <div class="flex items-center gap-1.5">
@@ -4792,12 +5275,12 @@
                 row.querySelector('.toggle-sub-btn').addEventListener('click', async () => {
                     if (adminRole !== 'super') return;
                     sa.active = sa.active === false ? true : false;
-                    saveSubAdminsLocal(); renderSubAdminsList(); await pushSubAdminsCloud(); playChime('tap');
+                    saveSubAdminsLocal(); saveAdminSettingsCacheLocal(); renderSubAdminsList(); await pushSubAdminsCloud(); playChime('tap');
                 });
                 row.querySelector('.del-sub-btn').addEventListener('click', async () => {
                     if (adminRole !== 'super') return;
                     subAdminsList = subAdminsList.filter(x => x.id !== sa.id);
-                    saveSubAdminsLocal(); renderSubAdminsList(); await pushSubAdminsCloud(); playChime('tap');
+                    saveSubAdminsLocal(); saveAdminSettingsCacheLocal(); renderSubAdminsList(); await pushSubAdminsCloud(); playChime('tap');
                     showToast('🗑️', `تم حذف المشرف المساعد «${sa.name}»`);
                 });
                 box.appendChild(row);
@@ -4808,20 +5291,36 @@
             if (adminRole !== 'super') return;
             const name = (document.getElementById('subAdminNameInput')?.value || '').trim();
             const email = (document.getElementById('subAdminEmailInput')?.value || '').trim().toLowerCase();
-            if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            const phone = normalizePhoneDigits(document.getElementById('subAdminPhoneInput')?.value || '');
+            const pass = (document.getElementById('subAdminPassInput')?.value || '').trim();
+            if (!name || (!email && !pass)) {
                 playChime('error');
-                showToast('⚠️', 'اكتب اسم المشرف المساعد وبريد Gmail صحيح');
+                showToast('⚠️', 'اكتب اسم المشرف المساعد وبريده في Gmail أو كلمة مرور احتياطية');
                 return;
             }
-            if (subAdminsList.some(sa => sa.email === email)) {
+            if (phone && !pass) {
                 playChime('error');
-                showToast('⚠️', 'هذا البريد مضاف بالفعل');
+                showToast('⚠️', 'اكتب كلمة مرور احتياطية مع رقم الموبايل عشان يقدر يدخل بيه');
                 return;
             }
+            if (pass && !isStrongAdminPin(pass)) {
+                playChime('error');
+                showToast('⚠️', 'كلمة المرور الاحتياطية لازم ٦ خانات على الأقل وغير شائعة');
+                return;
+            }
+            if (subAdminsList.some(sa => sa.name.trim().toLowerCase() === name.toLowerCase() || (email && sa.email === email))) {
+                playChime('error');
+                showToast('⚠️', 'يوجد مشرف مساعد بهذا الاسم أو البريد بالفعل');
+                return;
+            }
+            const id = 'sa_' + Date.now();
+            const passHash = pass ? await hashSecretStrong(pass, 'sub_' + id) : '';
             subAdminsList.push({
-                id: 'sa_' + Date.now(),
+                id,
                 name,
                 email,
+                phone,
+                passHash,
                 active: true,
                 perms: {
                     questions: Boolean(document.getElementById('subPermQuestions')?.checked),
@@ -4830,13 +5329,24 @@
                 }
             });
             document.getElementById('subAdminNameInput').value = '';
-            document.getElementById('subAdminEmailInput').value = '';
-            saveSubAdminsLocal(); renderSubAdminsList(); await pushSubAdminsCloud();
+            if (document.getElementById('subAdminEmailInput')) document.getElementById('subAdminEmailInput').value = '';
+            if (document.getElementById('subAdminPhoneInput')) document.getElementById('subAdminPhoneInput').value = '';
+            if (document.getElementById('subAdminPassInput')) document.getElementById('subAdminPassInput').value = '';
+            saveSubAdminsLocal(); saveAdminSettingsCacheLocal(); renderSubAdminsList(); await pushSubAdminsCloud();
             playChime('win');
             showToast('🛡️', `تم إضافة المشرف المساعد «${name}» بنجاح!`);
         });
 
         function applyAdminRolePermissionsUI() {
+            const badge = document.getElementById('adminActiveRoleBadge');
+            const desc = document.getElementById('adminActiveRoleDesc');
+            if (adminRole === 'super') {
+                if (badge) badge.textContent = '👑 المشرف الرئيسي';
+                if (desc) desc.textContent = 'صلاحيات كاملة لإدارة المدرسة والمشرفين المساعدين';
+            } else if (currentAdminProfile) {
+                if (badge) badge.textContent = `🛡️ مشرف مساعد: ${currentAdminProfile.name}`;
+                if (desc) desc.textContent = 'صلاحية محدودة حسب تفويض المشرف الرئيسي';
+            }
             const tabMap = {
                 weekly: hasAdminPermission('questions'),
                 scoring: hasAdminPermission('scoring'),
@@ -4853,35 +5363,61 @@
             if (firstAllowed) firstAllowed.click();
         }
 
+        function syncAdminSettingsInputs() {
+            const d = document.getElementById('ruleDrawPoints');
+            const g = document.getElementById('ruleGamePoints');
+            const gr = document.getElementById('ruleGrammarPoints');
+            if (d) d.value = scoringRules.drawPoints;
+            if (g) g.value = scoringRules.gamePoints;
+            if (gr) gr.value = scoringRules.grammarPoints;
+            const saEmailEl = document.getElementById('superAdminEmailInput');
+            if (saEmailEl) saEmailEl.value = superAdminEmail || OWNER_SUPER_ADMIN_EMAIL;
+            const saPhoneEl = document.getElementById('superAdminPhoneInput');
+            if (saPhoneEl) saPhoneEl.value = superAdminPhone || '';
+        }
+
         function openAdminDashboard() {
-            renderAdminQuestionsList(); renderAdminPlayersList(); renderStudioList(currentStudioTab); renderSubAdminsList(); renderSyriacThanksAdminList(); applyAdminRolePermissionsUI();
+            saveAdminSession();
+            touchAdminIdle();
+            renderAdminQuestionsList();
+            renderAdminPlayersList();
+            renderStudioList(currentStudioTab);
+            renderSubAdminsList();
+            renderSyriacThanksAdminList();
+            syncAdminSettingsInputs();
             syncSyriacCustomizationAdminInputs();
-            document.getElementById('ruleDrawPoints').value = scoringRules.drawPoints;
-            document.getElementById('ruleGamePoints').value = scoringRules.gamePoints;
-            document.getElementById('ruleGrammarPoints').value = scoringRules.grammarPoints;
+            applyAdminRolePermissionsUI();
             showModalEl('adminDashboardModal');
             const scrollBody = document.getElementById('adminDashboardScrollBody');
             if (scrollBody) scrollBody.scrollTop = 0;
         }
         document.getElementById('closeAdminDashboardBtn').addEventListener('click', () => hideModalEl('adminDashboardModal'));
         document.getElementById('adminLogoutBtn').addEventListener('click', () => {
-            isAdminAuthenticated = false;
-            adminRole = null;
-            currentAdminProfile = null;
-            hideModalEl('adminDashboardModal');
+            lockAdmin();
             playChime('tap');
             showToast('🔒', 'تم تسجيل الخروج من لوحة المشرف');
         });
         document.querySelectorAll('.admin-main-tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.admin-main-tab-btn').forEach(b => b.className = 'admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1');
+                const t = btn.dataset.adminTab;
+                if ((t === 'settings' || t === 'customization') && adminRole !== 'super') return;
+                if (t === 'scoring' && !hasAdminPermission('scoring')) return;
+                if (t === 'studio' && !hasAdminPermission('studio')) return;
+                if (t === 'weekly' && !hasAdminPermission('questions')) return;
+                document.querySelectorAll('.admin-main-tab-btn').forEach(b => {
+                    if (b.classList.contains('hidden')) return;
+                    b.className = 'admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1';
+                });
                 btn.className = 'admin-main-tab-btn bg-amber-400 text-indigo-950 border-2 border-white rounded-xl py-2 px-2 text-xs sm:text-sm font-black flex items-center justify-center gap-1';
                 document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
-                document.getElementById(`admin-tab-${btn.dataset.adminTab}`).classList.remove('hidden');
-                if (btn.dataset.adminTab === 'customization') syncSyriacCustomizationAdminInputs();
+                document.getElementById(`admin-tab-${t}`).classList.remove('hidden');
+                if (t === 'customization') syncSyriacCustomizationAdminInputs();
+                playChime('tap');
             });
         });
+
         document.getElementById('addWeeklyQuestionBtn').addEventListener('click', async () => {
+            if (!hasAdminPermission('questions')) return;
             const text = document.getElementById('newQText').value.trim(), o0 = document.getElementById('newQOpt0').value.trim(), o1 = document.getElementById('newQOpt1').value.trim(), o2 = document.getElementById('newQOpt2').value.trim();
             if (!text || !o0 || !o1 || !o2) { playChime('error'); showToast('⚠️', 'أكمل السؤال والاختيارات!'); return; }
             const newQ = { id: 'wq_' + Date.now(), text, options: [o0, o1, o2], correctIndex: Number(document.getElementById('newQCorrect').value), points: Number(document.getElementById('newQPoints').value) || 5, createdAt: Date.now() };
@@ -4893,6 +5429,12 @@
             }
             playChime('win'); showToast('🚀', 'تم نشر السؤال بنجاح!');
         });
+        document.getElementById('resetAllWeeklyAnswersBtn')?.addEventListener('click', () => {
+            if (!hasAdminPermission('questions')) return;
+            playersDirectory.forEach(p => { p.answeredIds = []; syncPlayerToCloud(p); });
+            persistLocalState(); renderWeeklyQuestions(); playChime('win');
+            showToast('🔄', 'تم فتح إعادة الإجابة لجميع الطلاب!');
+        });
         function renderAdminQuestionsList() {
             const list = document.getElementById('adminQuestionsList'); if (!list) return;
             list.innerHTML = '';
@@ -4903,8 +5445,9 @@
             weeklyQuestions.forEach(q => {
                 const row = document.createElement('div');
                 row.className = 'bg-white border-2 border-amber-200 rounded-2xl p-3 flex items-center justify-between gap-2';
-                row.innerHTML = `<div><p class="text-xs sm:text-sm font-black text-indigo-950 syriac-font">${escapeHtml(q.text)}</p><span class="text-[11px] font-bold text-emerald-700">الصحيح: ${escapeHtml((q.options || [])[q.correctIndex] || '')}</span></div><button type="button" class="del-q kid-btn bg-rose-100 text-rose-800 px-3 py-1.5 rounded-xl text-xs font-black">🗑️ حذف</button>`;
+                row.innerHTML = `<div><p class="text-xs sm:text-sm font-black text-indigo-950 syriac-font">${escapeHtml(q.text)}</p><span class="text-[11px] font-bold text-emerald-700">الإجابة: ${escapeHtml((q.options || [])[q.correctIndex] || '')} • (${Number(q.points) || 0} نقاط)</span></div><button type="button" class="del-q kid-btn bg-rose-100 text-rose-800 px-3 py-1.5 rounded-xl text-xs font-black">🗑️ حذف</button>`;
                 row.querySelector('.del-q').addEventListener('click', async () => {
+                    if (!hasAdminPermission('questions')) return;
                     weeklyQuestions = weeklyQuestions.filter(x => x.id !== q.id);
                     persistLocalState(); renderWeeklyQuestions(); renderAdminQuestionsList();
                     if (fbReady && fbDb && fbMods && fbMods.deleteDoc) {
@@ -4915,52 +5458,207 @@
                 list.appendChild(row);
             });
         }
+
+        const STUDENT_CLASSES_LIST = ['تمهيدي وKG', 'أولى وتانية ابتدائي', 'تالتة ورابعة ابتدائي', 'خامسة وسادسة ابتدائي', 'إعدادي وثانوي', 'عام / زائر'];
+        let deleteAllArmed = false;
+        document.getElementById('deleteAllAccountsBtn')?.addEventListener('click', async () => {
+            if (!hasAdminPermission('scoring')) return;
+            const btn = document.getElementById('deleteAllAccountsBtn');
+            if (!deleteAllArmed) {
+                deleteAllArmed = true;
+                if (btn) btn.textContent = '⚠️ اضغط تاني لتأكيد حذف الكل!';
+                setTimeout(() => { deleteAllArmed = false; if (btn) btn.textContent = '🗑️ حذف جميع الحسابات'; }, 4000);
+                playChime('tap'); return;
+            }
+            deleteAllArmed = false;
+            if (btn) btn.textContent = '🗑️ حذف جميع الحسابات';
+            const ids = Array.from(playersDirectory.keys());
+            playersDirectory.clear();
+            logoutStudent();
+            persistLocalState(); renderLeaderboard(); renderAdminPlayersList(); renderExistingAccountChips();
+            playChime('tap'); showToast('🗑️', `تم حذف جميع الحسابات (${ids.length}) نهائياً`);
+            if (fbReady && fbDb && fbMods && fbMods.deleteDoc) {
+                for (const id of ids) {
+                    try { await fbMods.deleteDoc(fbMods.doc(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_players', id)); } catch (e) {}
+                }
+            }
+        });
+        async function deleteStudentAccountById(targetId) {
+            const p = playersDirectory.get(targetId);
+            if (!p) return;
+            const deletedName = p.name;
+            playersDirectory.delete(targetId);
+            if (currentStudentId === targetId) logoutStudent();
+            else { persistLocalState(); renderLeaderboard(); }
+            renderAdminPlayersList(); renderExistingAccountChips();
+            playChime('tap'); showToast('🗑️', `تم حذف حساب «${deletedName}» نهائياً`);
+            if (fbReady && fbDb && fbMods && fbMods.deleteDoc) {
+                try { await fbMods.deleteDoc(fbMods.doc(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_players', targetId)); } catch (e) {}
+            }
+        }
+        document.getElementById('adminClassFilter')?.addEventListener('change', () => renderAdminPlayersList());
+        document.getElementById('adminPlayerSearchInput')?.addEventListener('input', () => renderAdminPlayersList());
+
         function renderAdminPlayersList() {
             const list = document.getElementById('adminPlayersList'); if (!list) return;
+            const clsFilter = document.getElementById('adminClassFilter')?.value || 'all';
+            const q = (document.getElementById('adminPlayerSearchInput')?.value || '').trim().toLowerCase();
+            const filtered = Array.from(playersDirectory.values()).filter(p => {
+                const matchCls = clsFilter === 'all' || (p.studentClass || 'عام / زائر') === clsFilter;
+                if (!matchCls) return false;
+                if (!q) return true;
+                const hay = `${p.name || ''} ${p.email || ''} ${p.phone || ''} ${p.studentClass || ''}`.toLowerCase();
+                return hay.includes(q);
+            }).sort((a, b) => (b.score || 0) - (a.score || 0));
             list.innerHTML = '';
-            const players = Array.from(playersDirectory.values()).sort((a, b) => (b.score || 0) - (a.score || 0));
-            if (!players.length) {
-                list.innerHTML = '<p class="text-xs font-bold text-slate-500 text-center py-4">لا يوجد طلاب مسجلون بعد.</p>';
+            if (!filtered.length) {
+                list.innerHTML = '<p class="text-xs font-bold text-slate-500 text-center py-4">لا توجد حسابات مطابقة.</p>';
                 return;
             }
-            players.forEach(p => {
+            filtered.forEach(p => {
                 const row = document.createElement('div');
-                row.className = 'bg-white border-2 border-amber-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2';
-                row.innerHTML = `<div><span class="font-black text-sm text-indigo-950">${escapeHtml(p.name)}</span> <span class="text-[11px] font-bold text-slate-500">(${escapeHtml(p.studentClass || 'عام / زائر')})</span> <span class="bg-amber-100 text-amber-900 text-xs font-black px-2 py-0.5 rounded-full">${p.score || 0} ⭐</span></div>
-                    <div class="flex items-center gap-1.5"><button type="button" class="mod kid-btn bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg text-xs font-black" data-d="5">+5</button><button type="button" class="mod kid-btn bg-rose-100 text-rose-900 px-2.5 py-1 rounded-lg text-xs font-black" data-d="-1">-1</button></div>`;
+                row.className = 'bg-white border-2 border-amber-200 rounded-2xl p-3 space-y-2';
+                const contactMeta = [p.email ? `📧 ${p.email}` : '', p.phone ? `📱 ${p.phone}` : ''].filter(Boolean).join(' • ');
+                const clsOptions = STUDENT_CLASSES_LIST.map(c => `<option value="${c}" ${(p.studentClass || 'عام / زائر') === c ? 'selected' : ''}>${c}</option>`).join('');
+                row.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-black text-sm text-indigo-950">${escapeHtml(p.name)}</span>
+                                <span class="bg-indigo-100 text-indigo-900 text-[11px] font-black px-2 py-0.5 rounded-full">${escapeHtml(p.studentClass || 'عام / زائر')}</span>
+                                <span class="bg-amber-100 text-amber-900 text-xs font-black px-2.5 py-0.5 rounded-full">${p.score || 0} ⭐</span>
+                            </div>
+                            ${contactMeta ? `<span class="text-[11px] font-bold text-slate-500 block mt-0.5" dir="ltr">${escapeHtml(contactMeta)}</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button type="button" class="mod kid-btn bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg text-xs font-black" data-d="5">+5</button>
+                            <button type="button" class="mod kid-btn bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg text-xs font-black" data-d="1">+1</button>
+                            <button type="button" class="mod kid-btn bg-rose-100 text-rose-900 px-2.5 py-1 rounded-lg text-xs font-black" data-d="-1">-1</button>
+                            <button type="button" class="edit-acc-btn kid-btn bg-blue-100 text-blue-900 px-2.5 py-1 rounded-lg text-xs font-black" title="تعديل الاسم والفصل والسكور">✏️ تعديل</button>
+                            <button type="button" class="login-as-btn kid-btn bg-indigo-900 text-amber-300 px-2.5 py-1 rounded-lg text-xs font-black">دخول</button>
+                            <button type="button" class="reset-pin-btn kid-btn bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg text-xs font-black" title="إعادة ضبط الرقم السري">🔑</button>
+                            <button type="button" class="del-acc-btn kid-btn bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg text-xs font-black" title="حذف الحساب نهائياً">🗑️ حذف</button>
+                        </div>
+                    </div>
+                    <div class="edit-acc-box hidden bg-amber-50/80 border border-amber-300 rounded-xl p-2.5 grid grid-cols-1 sm:grid-cols-4 gap-2 items-end">
+                        <div>
+                            <label class="text-[10px] font-black text-slate-600 block mb-0.5">الاسم:</label>
+                            <input type="text" class="edit-name-inp w-full bg-white border border-amber-300 rounded-lg px-2 py-1 text-xs font-black text-indigo-950" value="${escapeHtml(p.name)}" maxlength="28" />
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-black text-slate-600 block mb-0.5">الفصل:</label>
+                            <select class="edit-cls-inp w-full bg-white border border-amber-300 rounded-lg px-2 py-1 text-xs font-black text-indigo-950">${clsOptions}</select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-black text-slate-600 block mb-0.5">النجوم:</label>
+                            <input type="number" class="edit-score-inp w-full bg-white border border-amber-300 rounded-lg px-2 py-1 text-xs font-black text-center text-indigo-950" value="${Number(p.score) || 0}" min="0" max="99999" />
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button type="button" class="save-edit-acc-btn kid-btn flex-1 bg-emerald-600 text-white rounded-lg py-1.5 px-2 text-xs font-black">💾 حفظ</button>
+                            <button type="button" class="cancel-edit-acc-btn kid-btn bg-slate-200 text-slate-700 rounded-lg py-1.5 px-2 text-xs font-black">✕</button>
+                        </div>
+                    </div>`;
                 row.querySelectorAll('.mod').forEach(b => b.addEventListener('click', () => {
+                    if (!hasAdminPermission('scoring')) return;
                     p.score = Math.max(0, (Number(p.score) || 0) + Number(b.dataset.d));
                     if (p.id === currentStudentId) { totalStars = p.score; syncStarsDisplay(totalStars); }
                     persistLocalState(); syncPlayerToCloud(p); renderLeaderboard(); renderAdminPlayersList(); playChime('tap');
                 }));
+                const editBox = row.querySelector('.edit-acc-box');
+                row.querySelector('.edit-acc-btn').addEventListener('click', () => { editBox.classList.toggle('hidden'); playChime('tap'); });
+                row.querySelector('.cancel-edit-acc-btn').addEventListener('click', () => { editBox.classList.add('hidden'); playChime('tap'); });
+                row.querySelector('.save-edit-acc-btn').addEventListener('click', () => {
+                    if (!hasAdminPermission('scoring')) return;
+                    const newName = row.querySelector('.edit-name-inp').value.trim().slice(0, 28);
+                    const newCls = row.querySelector('.edit-cls-inp').value;
+                    const newScore = Math.max(0, Number(row.querySelector('.edit-score-inp').value) || 0);
+                    if (!newName) { playChime('error'); showToast('⚠️', 'اكتب اسم الحساب أولاً'); return; }
+                    p.name = newName; p.studentClass = newCls; p.score = newScore;
+                    if (p.id === currentStudentId) {
+                        currentStudentName = newName; totalStars = newScore;
+                        document.getElementById('currentStudentNameLabel').textContent = newName;
+                        syncStarsDisplay(totalStars); updateActiveAccountCardUI();
+                    }
+                    persistLocalState(); syncPlayerToCloud(p); renderLeaderboard(); renderAdminPlayersList(); renderExistingAccountChips();
+                    playChime('win'); showToast('✅', `تم تحديث بيانات حساب «${newName}»`);
+                });
+                row.querySelector('.login-as-btn').addEventListener('click', () => {
+                    if (!hasAdminPermission('scoring')) return;
+                    loginAsStudent(p.name, null, p.id); playChime('win'); showToast('👤', `تم الدخول بحساب: ${p.name}`);
+                });
+                row.querySelector('.reset-pin-btn').addEventListener('click', () => {
+                    if (!hasAdminPermission('scoring')) return;
+                    p.pinHash = null; persistLocalState(); syncPlayerToCloud(p);
+                    playChime('tap'); showToast('🔑', `تم مسح الرقم السري لـ ${p.name}. يختار رقماً جديداً عند دخوله`);
+                });
+                let delArmed = false;
+                const delBtn = row.querySelector('.del-acc-btn');
+                delBtn.addEventListener('click', async () => {
+                    if (!hasAdminPermission('scoring')) return;
+                    if (!delArmed) {
+                        delArmed = true; delBtn.textContent = '⚠️ تأكيد؟';
+                        setTimeout(() => { delArmed = false; if (delBtn.isConnected) delBtn.textContent = '🗑️ حذف'; }, 3000);
+                        playChime('tap'); return;
+                    }
+                    await deleteStudentAccountById(p.id);
+                });
                 list.appendChild(row);
             });
         }
         document.getElementById('resetAllScoresBtn')?.addEventListener('click', () => {
+            if (!hasAdminPermission('scoring')) return;
             playersDirectory.forEach(p => { p.score = 0; syncPlayerToCloud(p); });
-            totalStars = 0; syncStarsDisplay(0); persistLocalState(); renderLeaderboard(); renderAdminPlayersList(); playChime('tap'); showToast('🧹', 'تم تصفير السكور');
+            totalStars = 0; syncStarsDisplay(0); persistLocalState(); renderLeaderboard(); renderAdminPlayersList(); playChime('tap'); showToast('🧹', 'تم تصفير سكور جميع الحسابات!');
         });
         document.getElementById('exportStudentsCsvBtn')?.addEventListener('click', () => {
-            const rows = Array.from(playersDirectory.values());
-            if (!rows.length) { showToast('⚠️', 'لا يوجد طلاب بعد'); return; }
-            const csv = '\uFEFFالاسم,الفصل,النجوم\n' + rows.map(p => `"${String(p.name || '').replace(/"/g, '""')}","${String(p.studentClass || 'عام').replace(/"/g, '""')}",${p.score || 0}`).join('\n');
-            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'syriac_students.csv'; a.click();
+            if (!hasAdminPermission('scoring')) return;
+            const clsFilter = document.getElementById('adminClassFilter')?.value || 'all';
+            const rows = Array.from(playersDirectory.values()).filter(p => clsFilter === 'all' || (p.studentClass || 'عام / زائر') === clsFilter).sort((a, b) => (b.score || 0) - (a.score || 0));
+            if (!rows.length) { playChime('error'); showToast('⚠️', 'لا يوجد طلاب في القائمة للتصدير'); return; }
+            const escCsv = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+            const headers = ['الاسم', 'الفصل', 'النجوم', 'الوسام', 'الحروف المرسومة (/22)', 'سلسلة الأيام'];
+            const csvLines = [headers.map(escCsv).join(',')];
+            rows.forEach(p => {
+                const rank = getRankForScore(p.score || 0).current;
+                const drawn = Array.isArray(p.drawnLetters) ? p.drawnLetters.length : 0;
+                const streak = Number(p.streakCount) || 0;
+                csvLines.push([p.name, p.studentClass || 'عام / زائر', p.score || 0, rank.title, drawn, streak].map(escCsv).join(','));
+            });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+            a.download = `كشف_متابعة_مدرسة_السرياني_${getTodayDateKey()}.csv`;
+            a.click();
+            playChime('win'); showToast('📊', `تم تصدير كشف متابعة (${rows.length} طالب) بنجاح!`);
         });
         document.getElementById('saveAdminSettingsBtn')?.addEventListener('click', async () => {
+            if (adminRole !== 'super') return;
             scoringRules.drawPoints = Number(document.getElementById('ruleDrawPoints').value) || 2;
             scoringRules.gamePoints = Number(document.getElementById('ruleGamePoints').value) || 1;
             scoringRules.grammarPoints = Number(document.getElementById('ruleGrammarPoints').value) || 1;
+            superAdminPhone = normalizePhoneDigits(document.getElementById('superAdminPhoneInput')?.value || '');
+            const newPin = (document.getElementById('newAdminPinInput')?.value || '').trim();
+            if (newPin) {
+                if (!isStrongAdminPin(newPin)) { playChime('error'); showToast('⚠️', 'كلمة المرور لازم ٦ خانات على الأقل وغير شائعة'); return; }
+                adminPinHash = await hashSecretStrong(newPin, 'admin');
+                adminLegacyPin = null;
+                document.getElementById('newAdminPinInput').value = '';
+            }
+            superAdminEmail = OWNER_SUPER_ADMIN_EMAIL;
+            saveAdminSettingsCacheLocal();
             persistLocalState();
             if (fbReady && fbDb && fbMods) {
                 try {
                     await fbMods.setDoc(fbMods.doc(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_settings', 'global'), {
+                        ...(newPin ? { adminPinHash } : {}),
+                        superAdminEmail,
+                        superAdminPhone,
                         drawPoints: scoringRules.drawPoints,
                         gamePoints: scoringRules.gamePoints,
                         grammarPoints: scoringRules.grammarPoints
                     }, { merge: true });
                 } catch (e) {}
             }
-            playChime('win'); showToast('💾', 'تم حفظ قواعد النقاط!');
+            playChime('win'); showToast('💾', 'تم حفظ ومزامنة إعدادات المشرف وطرق الدخول الاحتياطية!');
         });
 
         function loadSyriacThanksLocal() {
@@ -5606,10 +6304,16 @@
             items.forEach(entry => {
                 const isRec = customAudioMap.has(entry.key);
                 const row = document.createElement('div');
-                row.className = 'rounded-2xl p-3 border-2 bg-white border-amber-200 flex items-center justify-between gap-2';
-                row.innerHTML = `<div class="flex items-center gap-3"><div class="w-11 h-11 rounded-xl bg-indigo-950 text-amber-300 flex items-center justify-center syriac-font text-2xl font-bold">${escapeHtml(entry.symbol)}</div><div><div class="text-sm font-black text-indigo-950">${escapeHtml(entry.title)}</div><div class="text-xs font-bold text-slate-500 syriac-font">${escapeHtml(entry.subtitle)}</div></div></div>
-                    <div class="flex items-center gap-1.5"><button class="rec-btn kid-btn bg-red-700 text-white px-3 py-1.5 rounded-xl text-xs font-black">${activeRecordingKey === entry.key ? '⏹️ إيقاف' : '🎙️ تسجيل'}</button>${isRec ? '<button class="play-rec kid-btn bg-indigo-900 text-amber-300 px-2.5 py-1.5 rounded-xl text-xs font-black">▶️</button><button class="del-rec kid-btn bg-rose-100 text-rose-800 px-2.5 py-1.5 rounded-xl text-xs font-black">🗑️</button>' : ''}</div>`;
+                row.className = `rounded-2xl p-3 border-2 flex flex-wrap items-center justify-between gap-2 ${isRec ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-amber-200'}`;
+                row.innerHTML = `<div class="flex items-center gap-3"><div class="w-11 h-11 rounded-xl bg-indigo-950 text-amber-300 flex items-center justify-center syriac-font text-2xl font-bold">${escapeHtml(entry.symbol)}</div><div><div class="text-sm font-black text-indigo-950">${escapeHtml(entry.title)} ${isRec ? '<span class="bg-emerald-600 text-white text-[10px] px-2 py-0.5 rounded-full">مسجل ✓</span>' : ''}</div><div class="text-xs font-bold text-slate-500 syriac-font">${escapeHtml(entry.subtitle)}</div></div></div>
+                    <div class="flex items-center gap-1.5 flex-wrap"><button class="rec-btn kid-btn bg-red-700 text-white px-3 py-1.5 rounded-xl text-xs font-black">${activeRecordingKey === entry.key ? '⏹️ إيقاف' : '🎙️ تسجيل'}</button><label class="kid-btn bg-amber-100 hover:bg-amber-200 text-indigo-950 border border-amber-400 px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">📁 رفع ملف<input type="file" accept="audio/*" class="upload-audio-input hidden" /></label>${isRec ? '<button class="play-rec kid-btn bg-indigo-900 text-amber-300 px-2.5 py-1.5 rounded-xl text-xs font-black">▶️</button><button class="del-rec kid-btn bg-rose-100 text-rose-800 px-2.5 py-1.5 rounded-xl text-xs font-black">🗑️</button>' : ''}</div>`;
                 row.querySelector('.rec-btn').addEventListener('click', () => toggleMicrophoneRecording(entry.key, entry.title));
+                row.querySelector('.upload-audio-input').addEventListener('change', async (e) => {
+                    const file = e.target.files?.[0]; if (!file) return;
+                    await saveRecordingToDB(entry.key, file);
+                    playChime('win'); showToast('✅', `تم رفع ملف الصوت لـ «${entry.title}»!`);
+                    renderStudioList(currentStudioTab);
+                });
                 if (isRec) {
                     row.querySelector('.play-rec').addEventListener('click', () => playAudioForKey(entry.key, entry.title, 'tap'));
                     row.querySelector('.del-rec').addEventListener('click', () => deleteRecordingFromDB(entry.key));
@@ -5624,6 +6328,22 @@
                 pack.recordings[k] = await new Promise(r => { const rd = new FileReader(); rd.onloadend = () => r(rd.result); rd.readAsDataURL(v.blob); });
             }
             const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(pack)], { type: 'application/json' })); a.download = 'syriac_voice_pack.json'; a.click();
+        });
+        document.getElementById('importAudioPackInput')?.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0]; if (!file) return;
+            try {
+                const parsed = JSON.parse(await file.text());
+                if (!parsed.recordings || typeof parsed.recordings !== 'object') throw new Error('Invalid');
+                let importedCount = 0;
+                for (const [key, dataUrl] of Object.entries(parsed.recordings)) {
+                    const res = await fetch(dataUrl);
+                    await saveRecordingToDB(key, await res.blob());
+                    importedCount++;
+                }
+                playChime('win'); showToast('🎉', `تم استيراد ${importedCount} تسجيل صوتي بنجاح!`);
+                renderStudioList(currentStudioTab);
+            } catch (err) { playChime('error'); showToast('❌', 'ملف الحزمة الصوتية غير صالح'); }
+            e.target.value = '';
         });
         document.getElementById('openCreatorBioBtn')?.addEventListener('click', () => { switchMainTab('about'); playChime('tap'); });
 
@@ -5648,6 +6368,10 @@
         });
 
         window.addEventListener('load', async () => {
+            restoreAdminSettingsCacheLocal();
+            restoreAdminSession();
+            const swt = document.getElementById('studioWordsTotal');
+            if (swt) swt.textContent = String(SYRIAC_WORDS.length);
             restoreSyriacSiteCustomizationLocal();
             loadSyriacThanksLocal();
             loadDailyHubState();
