@@ -80,6 +80,16 @@
         .custom-scroll::-webkit-scrollbar-track { background: #FEF3C7; border-radius: 999px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 999px; }
 
+        .modal-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(245, 158, 11, 0.7) transparent;
+        }
+        .modal-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .modal-scroll::-webkit-scrollbar-track { background: transparent; margin: 10px 0; }
+        .modal-scroll::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.65); border-radius: 999px; }
+        .modal-scroll::-webkit-scrollbar-thumb:hover { background: rgba(217, 119, 6, 0.9); }
+        .modal-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -1492,8 +1502,8 @@
     <!-- ==========================================
          نافذة تسجيل دخول الطفل الشاملة (موبايل، إيميل، أشكال، اسم)
          ========================================== -->
-    <div id="studentAccountModal" class="fixed inset-0 bg-indigo-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="manuscript-card rounded-3xl max-h-[92vh] overflow-y-auto max-w-md w-full p-6 space-y-4 shadow-2xl text-center relative">
+    <div id="studentAccountModal" class="modal-backdrop fixed inset-0 bg-indigo-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="manuscript-card modal-scroll rounded-3xl max-h-[92vh] overflow-y-auto max-w-md w-full p-6 space-y-4 shadow-2xl text-center relative">
             <button id="closeAccountModalBtn" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-500 hover:text-white font-black text-slate-700 flex items-center justify-center">✕</button>
 
             <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-400 border-2 border-indigo-950 flex items-center justify-center text-4xl shadow">👦</div>
@@ -1634,8 +1644,8 @@
     </div>
 
     <!-- نافذة الأوسمة -->
-    <div id="ranksModal" class="fixed inset-0 bg-indigo-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="manuscript-card rounded-3xl max-h-[92vh] overflow-y-auto max-w-md w-full p-6 space-y-4 shadow-2xl text-center relative">
+    <div id="ranksModal" class="modal-backdrop fixed inset-0 bg-indigo-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="manuscript-card modal-scroll rounded-3xl max-h-[92vh] overflow-y-auto max-w-md w-full p-6 space-y-4 shadow-2xl text-center relative">
             <button id="closeRanksModalBtn" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-500 hover:text-white font-black text-slate-700 flex items-center justify-center">✕</button>
             <div id="ranksModalCurrentIcon" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 border-2 border-indigo-950 flex items-center justify-center text-4xl shadow">🐣</div>
             <div>
@@ -1651,8 +1661,8 @@
     </div>
 
     <!-- نافذة قفل لوحة المشرفين (الدخول بحساب Google فقط للمشرفين والمشرفين المساعدين) -->
-    <div id="adminLoginModal" class="fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="manuscript-card rounded-3xl max-h-[92vh] overflow-y-auto max-w-sm w-full p-6 space-y-4 shadow-2xl text-center relative">
+    <div id="adminLoginModal" class="modal-backdrop fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="manuscript-card modal-scroll rounded-3xl max-h-[92vh] overflow-y-auto max-w-sm w-full p-6 space-y-4 shadow-2xl text-center relative">
             <button id="closeAdminLoginBtn" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-500 hover:text-white font-black text-slate-700 flex items-center justify-center">✕</button>
             <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-950 text-amber-300 border-2 border-amber-400 flex items-center justify-center text-3xl">🔐</div>
             <h3 id="adminGateTitle" class="text-lg sm:text-xl font-black text-indigo-950">دخول لوحة المشرفين</h3>
@@ -1668,7 +1678,7 @@
     </div>
 
     <!-- لوحة تحكم المشرف -->
-    <div id="adminDashboardModal" class="fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-5">
+    <div id="adminDashboardModal" class="modal-backdrop fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-5">
         <div class="manuscript-card rounded-3xl max-w-4xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
             <div class="bg-indigo-950 text-white px-5 py-4 flex items-center justify-between border-b-4 border-amber-400 shrink-0">
                 <div class="flex items-center gap-2.5">
@@ -1692,7 +1702,7 @@
                 <button data-admin-tab="customization" class="admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1"><span>👑</span><span>المطور والشكر</span></button>
             </div>
 
-            <div class="flex-1 overflow-y-auto p-4 sm:p-5 bg-[#FFFDF7]">
+            <div id="adminDashboardScrollBody" class="flex-1 min-h-0 overflow-y-auto modal-scroll p-4 sm:p-5 bg-[#FFFDF7]">
                 <!-- إدارة الأسئلة -->
                 <div id="admin-tab-weekly" class="admin-tab-content space-y-5">
                     <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 space-y-3">
@@ -1874,8 +1884,8 @@
     </div>
 
     <!-- نافذة صناديق الحظ اليومية -->
-    <div id="dailyGiftModal" class="fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="manuscript-card rounded-3xl max-h-[92vh] overflow-y-auto max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl relative text-center">
+    <div id="dailyGiftModal" class="modal-backdrop fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="manuscript-card modal-scroll rounded-3xl max-h-[92vh] overflow-y-auto max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl relative text-center">
             <button type="button" id="closeDailyGiftModalBtn" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-500 hover:text-white font-black text-slate-700 flex items-center justify-center">✕</button>
             <div class="space-y-1">
                 <span class="inline-block bg-amber-400 text-indigo-950 text-xs font-black px-3 py-1 rounded-full">🎰 صناديق الحظ اليومية</span>
@@ -1889,8 +1899,8 @@
     </div>
 
     <!-- نافذة المهام اليومية وكلمة اليوم -->
-    <div id="dailyHubModal" class="fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="manuscript-card rounded-3xl max-h-[92vh] overflow-y-auto max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl relative">
+    <div id="dailyHubModal" class="modal-backdrop fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="manuscript-card modal-scroll rounded-3xl max-h-[92vh] overflow-y-auto max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl relative">
             <button type="button" id="closeDailyHubBtn" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-500 hover:text-white font-black text-slate-700 flex items-center justify-center">✕</button>
             <div class="text-center space-y-1">
                 <span class="inline-block bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">📋 تتجدد تلقائياً كل يوم</span>
@@ -2350,6 +2360,33 @@
 
         function escapeHtml(s) {
             return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function isSafeImageDataUrl(val) {
+            if (typeof val !== 'string') return false;
+            const trimmed = val.trim();
+            return /^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$/i.test(trimmed) || /^https:\/\//i.test(trimmed);
+        }
+
+        function syncBodyModalLock() {
+            const anyOpen = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => !m.classList.contains('hidden'));
+            document.body.style.overflow = anyOpen ? 'hidden' : '';
+        }
+
+        function showModalEl(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            syncBodyModalLock();
+        }
+
+        function hideModalEl(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+            syncBodyModalLock();
         }
 
         /* =====================================================================
@@ -4462,7 +4499,7 @@
                 banner.textContent = `🎉 فتحت صندوق ${dailyHubState.chosenChestIdx + 1} وكسبت +${won} نجوم ⭐!`;
             }
         }
-        function openDailyGiftModal() { renderDailyGiftModal(); const m = document.getElementById('dailyGiftModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function openDailyGiftModal() { renderDailyGiftModal(); showModalEl('dailyGiftModal'); }
         function renderDailyHubModal() {
             loadDailyHubState();
             const d = new Date();
@@ -4494,13 +4531,13 @@
         }
 
         document.getElementById('quickDailyGiftBtn')?.addEventListener('click', () => { openDailyGiftModal(); playChime('tap'); });
-        document.getElementById('closeDailyGiftModalBtn')?.addEventListener('click', () => { const m = document.getElementById('dailyGiftModal'); m.classList.add('hidden'); m.classList.remove('flex'); });
+        document.getElementById('closeDailyGiftModalBtn')?.addEventListener('click', () => hideModalEl('dailyGiftModal'));
         document.getElementById('goToQuestsFromGiftBtn')?.addEventListener('click', () => {
-            document.getElementById('dailyGiftModal').classList.add('hidden');
-            renderDailyHubModal(); const qm = document.getElementById('dailyHubModal'); qm.classList.remove('hidden'); qm.classList.add('flex'); playChime('tap');
+            hideModalEl('dailyGiftModal');
+            renderDailyHubModal(); showModalEl('dailyHubModal'); playChime('tap');
         });
-        document.getElementById('openDailyHubBtn')?.addEventListener('click', () => { renderDailyHubModal(); const m = document.getElementById('dailyHubModal'); m.classList.remove('hidden'); m.classList.add('flex'); playChime('tap'); });
-        document.getElementById('closeDailyHubBtn')?.addEventListener('click', () => { const m = document.getElementById('dailyHubModal'); m.classList.add('hidden'); m.classList.remove('flex'); });
+        document.getElementById('openDailyHubBtn')?.addEventListener('click', () => { renderDailyHubModal(); showModalEl('dailyHubModal'); playChime('tap'); });
+        document.getElementById('closeDailyHubBtn')?.addEventListener('click', () => hideModalEl('dailyHubModal'));
         document.getElementById('listenDailyWordBtn')?.addEventListener('click', () => {
             const d = new Date();
             const w = SYRIAC_WORDS[Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000) % SYRIAC_WORDS.length];
@@ -4531,9 +4568,9 @@
                     chips.appendChild(btn);
                 });
             }
-            const m = document.getElementById('studentAccountModal'); m.classList.remove('hidden'); m.classList.add('flex');
+            showModalEl('studentAccountModal');
         }
-        function closeAccountModal() { const m = document.getElementById('studentAccountModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+        function closeAccountModal() { hideModalEl('studentAccountModal'); }
         document.getElementById('studentProfileBtn').addEventListener('click', () => { playChime('tap'); openAccountModal(); });
         document.getElementById('weeklyOpenAccountBtn')?.addEventListener('click', () => { playChime('tap'); openAccountModal(); });
         document.getElementById('closeAccountModalBtn').addEventListener('click', closeAccountModal);
@@ -4596,11 +4633,11 @@
                     <span class="text-xs font-black px-2.5 py-1 rounded-full ${u ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-600'}">${u ? '✅ مفتوح' : `${r.min} ⭐`}</span>
                 </div>`;
             }).join('');
-            const m = document.getElementById('ranksModal'); m.classList.remove('hidden'); m.classList.add('flex'); playChime('tap');
+            showModalEl('ranksModal'); playChime('tap');
         }
         document.getElementById('rankBadgeDesktopBtn')?.addEventListener('click', openRanksModal);
         document.getElementById('rankBadgeMobileBtn')?.addEventListener('click', openRanksModal);
-        document.getElementById('closeRanksModalBtn')?.addEventListener('click', () => { document.getElementById('ranksModal').classList.add('hidden'); });
+        document.getElementById('closeRanksModalBtn')?.addEventListener('click', () => hideModalEl('ranksModal'));
 
         // تسجيل الدخول برقم الموبايل والرقم السري
         function normalizePhoneId(raw) {
@@ -4684,10 +4721,9 @@
         document.getElementById('adminPanelBtn').addEventListener('click', () => {
             playChime('tap');
             if (isAdminAuthenticated) { openAdminDashboard(); return; }
-            document.getElementById('adminLoginModal').classList.remove('hidden');
-            document.getElementById('adminLoginModal').classList.add('flex');
+            showModalEl('adminLoginModal');
         });
-        document.getElementById('closeAdminLoginBtn').addEventListener('click', () => { document.getElementById('adminLoginModal').classList.add('hidden'); });
+        document.getElementById('closeAdminLoginBtn').addEventListener('click', () => hideModalEl('adminLoginModal'));
 
         document.getElementById('adminGoogleSignInBtn')?.addEventListener('click', async () => {
             playChime('tap');
@@ -4705,7 +4741,7 @@
                     isAdminAuthenticated = true;
                     adminRole = 'super';
                     currentAdminProfile = { name: res.user.displayName || 'المشرف الرئيسي', email };
-                    document.getElementById('adminLoginModal').classList.add('hidden');
+                    hideModalEl('adminLoginModal');
                     playChime('win');
                     showToast('👑', `أهلاً بك يا مشرفنا الرئيسي (${email})`);
                     openAdminDashboard();
@@ -4716,7 +4752,7 @@
                     isAdminAuthenticated = true;
                     adminRole = 'sub';
                     currentAdminProfile = matchedSub;
-                    document.getElementById('adminLoginModal').classList.add('hidden');
+                    hideModalEl('adminLoginModal');
                     playChime('win');
                     showToast('🛡️', `أهلاً بك يا ${matchedSub.name} (مشرف مساعد)`);
                     openAdminDashboard();
@@ -4823,10 +4859,19 @@
             document.getElementById('ruleDrawPoints').value = scoringRules.drawPoints;
             document.getElementById('ruleGamePoints').value = scoringRules.gamePoints;
             document.getElementById('ruleGrammarPoints').value = scoringRules.grammarPoints;
-            const d = document.getElementById('adminDashboardModal'); d.classList.remove('hidden'); d.classList.add('flex');
+            showModalEl('adminDashboardModal');
+            const scrollBody = document.getElementById('adminDashboardScrollBody');
+            if (scrollBody) scrollBody.scrollTop = 0;
         }
-        document.getElementById('closeAdminDashboardBtn').addEventListener('click', () => { document.getElementById('adminDashboardModal').classList.add('hidden'); });
-        document.getElementById('adminLogoutBtn').addEventListener('click', () => { isAdminAuthenticated = false; document.getElementById('adminDashboardModal').classList.add('hidden'); playChime('tap'); });
+        document.getElementById('closeAdminDashboardBtn').addEventListener('click', () => hideModalEl('adminDashboardModal'));
+        document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+            isAdminAuthenticated = false;
+            adminRole = null;
+            currentAdminProfile = null;
+            hideModalEl('adminDashboardModal');
+            playChime('tap');
+            showToast('🔒', 'تم تسجيل الخروج من لوحة المشرف');
+        });
         document.querySelectorAll('.admin-main-tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.admin-main-tab-btn').forEach(b => b.className = 'admin-main-tab-btn bg-blue-950 text-white border border-blue-700 rounded-xl py-2 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1');
@@ -4836,54 +4881,86 @@
                 if (btn.dataset.adminTab === 'customization') syncSyriacCustomizationAdminInputs();
             });
         });
-        document.getElementById('addWeeklyQuestionBtn').addEventListener('click', () => {
+        document.getElementById('addWeeklyQuestionBtn').addEventListener('click', async () => {
             const text = document.getElementById('newQText').value.trim(), o0 = document.getElementById('newQOpt0').value.trim(), o1 = document.getElementById('newQOpt1').value.trim(), o2 = document.getElementById('newQOpt2').value.trim();
             if (!text || !o0 || !o1 || !o2) { playChime('error'); showToast('⚠️', 'أكمل السؤال والاختيارات!'); return; }
-            weeklyQuestions.push({ id: 'wq_' + Date.now(), text, options: [o0, o1, o2], correctIndex: Number(document.getElementById('newQCorrect').value), points: Number(document.getElementById('newQPoints').value) || 5 });
+            const newQ = { id: 'wq_' + Date.now(), text, options: [o0, o1, o2], correctIndex: Number(document.getElementById('newQCorrect').value), points: Number(document.getElementById('newQPoints').value) || 5, createdAt: Date.now() };
+            weeklyQuestions.push(newQ);
             document.getElementById('newQText').value = ''; document.getElementById('newQOpt0').value = ''; document.getElementById('newQOpt1').value = ''; document.getElementById('newQOpt2').value = '';
-            persistLocalState(); renderWeeklyQuestions(); renderAdminQuestionsList(); playChime('win'); showToast('🚀', 'تم نشر السؤال بنجاح!');
+            persistLocalState(); renderWeeklyQuestions(); renderAdminQuestionsList();
+            if (fbReady && fbDb && fbMods) {
+                try { await fbMods.setDoc(fbMods.doc(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_weekly_questions', newQ.id), newQ, { merge: true }); } catch (e) {}
+            }
+            playChime('win'); showToast('🚀', 'تم نشر السؤال بنجاح!');
         });
         function renderAdminQuestionsList() {
             const list = document.getElementById('adminQuestionsList'); if (!list) return;
             list.innerHTML = '';
+            if (!weeklyQuestions.length) {
+                list.innerHTML = '<p class="text-xs font-bold text-slate-500 text-center py-4">لا توجد أسئلة مضافة بعد.</p>';
+                return;
+            }
             weeklyQuestions.forEach(q => {
                 const row = document.createElement('div');
                 row.className = 'bg-white border-2 border-amber-200 rounded-2xl p-3 flex items-center justify-between gap-2';
-                row.innerHTML = `<div><p class="text-xs sm:text-sm font-black text-indigo-950 syriac-font">${escapeHtml(q.text)}</p><span class="text-[11px] font-bold text-emerald-700">الصحيح: ${escapeHtml(q.options[q.correctIndex])}</span></div><button class="del-q kid-btn bg-rose-100 text-rose-800 px-3 py-1.5 rounded-xl text-xs font-black">🗑️ حذف</button>`;
-                row.querySelector('.del-q').addEventListener('click', () => { weeklyQuestions = weeklyQuestions.filter(x => x.id !== q.id); persistLocalState(); renderWeeklyQuestions(); renderAdminQuestionsList(); });
+                row.innerHTML = `<div><p class="text-xs sm:text-sm font-black text-indigo-950 syriac-font">${escapeHtml(q.text)}</p><span class="text-[11px] font-bold text-emerald-700">الصحيح: ${escapeHtml((q.options || [])[q.correctIndex] || '')}</span></div><button type="button" class="del-q kid-btn bg-rose-100 text-rose-800 px-3 py-1.5 rounded-xl text-xs font-black">🗑️ حذف</button>`;
+                row.querySelector('.del-q').addEventListener('click', async () => {
+                    weeklyQuestions = weeklyQuestions.filter(x => x.id !== q.id);
+                    persistLocalState(); renderWeeklyQuestions(); renderAdminQuestionsList();
+                    if (fbReady && fbDb && fbMods && fbMods.deleteDoc) {
+                        try { await fbMods.deleteDoc(fbMods.doc(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_weekly_questions', q.id)); } catch (e) {}
+                    }
+                    playChime('tap'); showToast('🗑️', 'تم حذف السؤال');
+                });
                 list.appendChild(row);
             });
         }
         function renderAdminPlayersList() {
             const list = document.getElementById('adminPlayersList'); if (!list) return;
             list.innerHTML = '';
-            Array.from(playersDirectory.values()).forEach(p => {
+            const players = Array.from(playersDirectory.values()).sort((a, b) => (b.score || 0) - (a.score || 0));
+            if (!players.length) {
+                list.innerHTML = '<p class="text-xs font-bold text-slate-500 text-center py-4">لا يوجد طلاب مسجلون بعد.</p>';
+                return;
+            }
+            players.forEach(p => {
                 const row = document.createElement('div');
                 row.className = 'bg-white border-2 border-amber-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2';
-                row.innerHTML = `<div><span class="font-black text-sm text-indigo-950">${escapeHtml(p.name)}</span> <span class="bg-amber-100 text-amber-900 text-xs font-black px-2 py-0.5 rounded-full">${p.score || 0} ⭐</span></div>
-                    <div class="flex items-center gap-1.5"><button class="mod kid-btn bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg text-xs font-black" data-d="5">+5</button><button class="mod kid-btn bg-rose-100 text-rose-900 px-2.5 py-1 rounded-lg text-xs font-black" data-d="-1">-1</button></div>`;
+                row.innerHTML = `<div><span class="font-black text-sm text-indigo-950">${escapeHtml(p.name)}</span> <span class="text-[11px] font-bold text-slate-500">(${escapeHtml(p.studentClass || 'عام / زائر')})</span> <span class="bg-amber-100 text-amber-900 text-xs font-black px-2 py-0.5 rounded-full">${p.score || 0} ⭐</span></div>
+                    <div class="flex items-center gap-1.5"><button type="button" class="mod kid-btn bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg text-xs font-black" data-d="5">+5</button><button type="button" class="mod kid-btn bg-rose-100 text-rose-900 px-2.5 py-1 rounded-lg text-xs font-black" data-d="-1">-1</button></div>`;
                 row.querySelectorAll('.mod').forEach(b => b.addEventListener('click', () => {
                     p.score = Math.max(0, (Number(p.score) || 0) + Number(b.dataset.d));
                     if (p.id === currentStudentId) { totalStars = p.score; syncStarsDisplay(totalStars); }
-                    persistLocalState(); renderLeaderboard(); renderAdminPlayersList(); playChime('tap');
+                    persistLocalState(); syncPlayerToCloud(p); renderLeaderboard(); renderAdminPlayersList(); playChime('tap');
                 }));
                 list.appendChild(row);
             });
         }
         document.getElementById('resetAllScoresBtn')?.addEventListener('click', () => {
-            playersDirectory.forEach(p => p.score = 0); totalStars = 0; syncStarsDisplay(0); persistLocalState(); renderLeaderboard(); renderAdminPlayersList(); showToast('🧹', 'تم تصفير السكور');
+            playersDirectory.forEach(p => { p.score = 0; syncPlayerToCloud(p); });
+            totalStars = 0; syncStarsDisplay(0); persistLocalState(); renderLeaderboard(); renderAdminPlayersList(); playChime('tap'); showToast('🧹', 'تم تصفير السكور');
         });
         document.getElementById('exportStudentsCsvBtn')?.addEventListener('click', () => {
             const rows = Array.from(playersDirectory.values());
             if (!rows.length) { showToast('⚠️', 'لا يوجد طلاب بعد'); return; }
-            const csv = '\uFEFFالاسم,الفصل,النجوم\n' + rows.map(p => `"${p.name}","${p.studentClass || 'عام'}",${p.score || 0}`).join('\n');
+            const csv = '\uFEFFالاسم,الفصل,النجوم\n' + rows.map(p => `"${String(p.name || '').replace(/"/g, '""')}","${String(p.studentClass || 'عام').replace(/"/g, '""')}",${p.score || 0}`).join('\n');
             const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'syriac_students.csv'; a.click();
         });
-        document.getElementById('saveAdminSettingsBtn')?.addEventListener('click', () => {
+        document.getElementById('saveAdminSettingsBtn')?.addEventListener('click', async () => {
             scoringRules.drawPoints = Number(document.getElementById('ruleDrawPoints').value) || 2;
             scoringRules.gamePoints = Number(document.getElementById('ruleGamePoints').value) || 1;
             scoringRules.grammarPoints = Number(document.getElementById('ruleGrammarPoints').value) || 1;
-            persistLocalState(); playChime('win'); showToast('💾', 'تم حفظ قواعد النقاط!');
+            persistLocalState();
+            if (fbReady && fbDb && fbMods) {
+                try {
+                    await fbMods.setDoc(fbMods.doc(fbDb, 'artifacts', SYRIAC_APP_ID, 'public', 'data', 'syriac_settings', 'global'), {
+                        drawPoints: scoringRules.drawPoints,
+                        gamePoints: scoringRules.gamePoints,
+                        grammarPoints: scoringRules.grammarPoints
+                    }, { merge: true });
+                } catch (e) {}
+            }
+            playChime('win'); showToast('💾', 'تم حفظ قواعد النقاط!');
         });
 
         function loadSyriacThanksLocal() {
@@ -5549,6 +5626,19 @@
             const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(pack)], { type: 'application/json' })); a.download = 'syriac_voice_pack.json'; a.click();
         });
         document.getElementById('openCreatorBioBtn')?.addEventListener('click', () => { switchMainTab('about'); playChime('tap'); });
+
+        document.querySelectorAll('.modal-backdrop').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) hideModalEl(modal.id);
+            });
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-backdrop').forEach(modal => {
+                    if (!modal.classList.contains('hidden')) hideModalEl(modal.id);
+                });
+            }
+        });
 
         /* =====================================================================
            12. التهيئة عند التشغيل
